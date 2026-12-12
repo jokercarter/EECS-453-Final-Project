@@ -1,0 +1,414 @@
+[
+ {
+  "name": "tr_w_ea_s1",
+  "module": "train",
+  "mem": 8.9,
+  "gpu": 0,
+  "args": [
+   "--ctx",
+   "W",
+   "--fmt",
+   "EA",
+   "--n",
+   "1200",
+   "--seed",
+   "1",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/tr_w_ea_s1"
+  ]
+ },
+ {
+  "name": "tr_wh_tea_s1",
+  "module": "train",
+  "mem": 8.9,
+  "gpu": 1,
+  "args": [
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--n",
+   "1200",
+   "--seed",
+   "1",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/tr_wh_tea_s1"
+  ]
+ },
+ {
+  "name": "te_w_ea_s0_0of2",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "test",
+   "--ctx",
+   "W",
+   "--fmt",
+   "EA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/te_w_ea_s0"
+  ]
+ },
+ {
+  "name": "te_w_ea_s0_1of2",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "test",
+   "--ctx",
+   "W",
+   "--fmt",
+   "EA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/te_w_ea_s0"
+  ]
+ },
+ {
+  "name": "te_wh_tea_s0_0of2",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "test",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/te_wh_tea_s0"
+  ]
+ },
+ {
+  "name": "te_wh_tea_s0_1of2",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "test",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/te_wh_tea_s0"
+  ]
+ },
+ {
+  "name": "te_w_ea_s1_0of2",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "test",
+   "--ctx",
+   "W",
+   "--fmt",
+   "EA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea_s1",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/te_w_ea_s1"
+  ],
+  "after": [
+   "tr_w_ea_s1"
+  ]
+ },
+ {
+  "name": "te_w_ea_s1_1of2",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "test",
+   "--ctx",
+   "W",
+   "--fmt",
+   "EA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea_s1",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/te_w_ea_s1"
+  ],
+  "after": [
+   "tr_w_ea_s1"
+  ]
+ },
+ {
+  "name": "te_wh_tea_s1_0of2",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "test",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea_s1",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/te_wh_tea_s1"
+  ],
+  "after": [
+   "tr_wh_tea_s1"
+  ]
+ },
+ {
+  "name": "te_wh_tea_s1_1of2",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "test",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea_s1",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/te_wh_tea_s1"
+  ],
+  "after": [
+   "tr_wh_tea_s1"
+  ]
+ },
+ {
+  "name": "ev_w_ea_s1_0of4",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "W",
+   "--fmt",
+   "EA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea_s1",
+   "--shard",
+   "0/4",
+   "--out",
+   "/kaggle/working/out/ev_w_ea_s1"
+  ],
+  "after": [
+   "tr_w_ea_s1"
+  ]
+ },
+ {
+  "name": "ev_w_ea_s1_1of4",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "W",
+   "--fmt",
+   "EA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea_s1",
+   "--shard",
+   "1/4",
+   "--out",
+   "/kaggle/working/out/ev_w_ea_s1"
+  ],
+  "after": [
+   "tr_w_ea_s1"
+  ]
+ },
+ {
+  "name": "ev_w_ea_s1_2of4",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "W",
+   "--fmt",
+   "EA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea_s1",
+   "--shard",
+   "2/4",
+   "--out",
+   "/kaggle/working/out/ev_w_ea_s1"
+  ],
+  "after": [
+   "tr_w_ea_s1"
+  ]
+ },
+ {
+  "name": "ev_w_ea_s1_3of4",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "W",
+   "--fmt",
+   "EA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea_s1",
+   "--shard",
+   "3/4",
+   "--out",
+   "/kaggle/working/out/ev_w_ea_s1"
+  ],
+  "after": [
+   "tr_w_ea_s1"
+  ]
+ },
+ {
+  "name": "ev_wh_tea_s1_0of4",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea_s1",
+   "--shard",
+   "0/4",
+   "--out",
+   "/kaggle/working/out/ev_wh_tea_s1"
+  ],
+  "after": [
+   "tr_wh_tea_s1"
+  ]
+ },
+ {
+  "name": "ev_wh_tea_s1_1of4",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea_s1",
+   "--shard",
+   "1/4",
+   "--out",
+   "/kaggle/working/out/ev_wh_tea_s1"
+  ],
+  "after": [
+   "tr_wh_tea_s1"
+  ]
+ },
+ {
+  "name": "ev_wh_tea_s1_2of4",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea_s1",
+   "--shard",
+   "2/4",
+   "--out",
+   "/kaggle/working/out/ev_wh_tea_s1"
+  ],
+  "after": [
+   "tr_wh_tea_s1"
+  ]
+ },
+ {
+  "name": "ev_wh_tea_s1_3of4",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--cap",
+   "12000",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea_s1",
+   "--shard",
+   "3/4",
+   "--out",
+   "/kaggle/working/out/ev_wh_tea_s1"
+  ],
+  "after": [
+   "tr_wh_tea_s1"
+  ]
+ }
+]

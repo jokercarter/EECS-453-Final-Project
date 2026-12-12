@@ -1,0 +1,16 @@
+{
+ "a": "results/test/s1_c4.json:fused",
+ "b": "results/test/s1_c4.json:ev_wh_tea_s1_tau",
+ "n_questions": 500,
+ "n_papers": 293,
+ "mean_a": 59.73059346078969,
+ "mean_b": 58.41094432213101,
+ "diff": 1.319649138658674,
+ "ci95": [
+  -0.5965890847042816,
+  3.2633241623944644
+ ],
+ "p_two_sided": 0.172,
+ "resamples": 10000,
+ "seed": 0
+}

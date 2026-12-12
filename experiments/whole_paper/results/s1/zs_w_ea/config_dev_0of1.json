@@ -1,0 +1,32 @@
+{
+ "args": {
+  "split": "dev",
+  "n": null,
+  "ctx": "W",
+  "fmt": "EA",
+  "ret": "w3-llm+ce2",
+  "hints": "rerank",
+  "adapter": null,
+  "cap": 12000,
+  "k": 0,
+  "seed": 0,
+  "shard": "0/1",
+  "no_forced": false,
+  "out": "/kaggle/working/out/zs_w_ea"
+ },
+ "adapter_path": null,
+ "env": {
+  "python": "3.13.16",
+  "code_hash": "496cf4e43938",
+  "model": "/kaggle/input/models/qwen-lm/qwen-3/transformers/4b/1",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.24.1",
+  "peft": "0.22.0",
+  "bitsandbytes": "0.50.2",
+  "accelerate": "1.16.0",
+  "gpu": "Tesla T4",
+  "gpu_total_gb": 14.56,
+  "bf16": true
+ },
+ "n_rows": 1005
+}

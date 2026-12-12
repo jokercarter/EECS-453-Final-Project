@@ -1,0 +1,16 @@
+{
+ "a": "results/posthoc/single_ref.json:fused",
+ "b": "results/posthoc/single_ref.json:cur_mean_tau",
+ "n_questions": 500,
+ "n_papers": 293,
+ "mean_a": 44.35367269225629,
+ "mean_b": 40.92917672263057,
+ "diff": 3.424495969625711,
+ "ci95": [
+  1.1612697617418357,
+  5.665456824879862
+ ],
+ "p_two_sided": 0.0024,
+ "resamples": 10000,
+ "seed": 0
+}

@@ -1,0 +1,16 @@
+{
+ "a": "results/test/c4_seedmean.json:fused",
+ "b": "results/test/c4_seedmean.json:ev_wh_tea_tau",
+ "n_questions": 500,
+ "n_papers": 293,
+ "mean_a": 59.63629127099714,
+ "mean_b": 57.23133366044942,
+ "diff": 2.404957610547716,
+ "ci95": [
+  1.0076947429071283,
+  3.841113314343859
+ ],
+ "p_two_sided": 0.0002,
+ "resamples": 10000,
+ "seed": 0
+}

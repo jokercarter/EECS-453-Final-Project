@@ -1,0 +1,169 @@
+{
+ "note": "manual labels (one primary category per failure) of the 30 random failures in error_sample.md; labeled by reading question, answer, references, cited and gold paragraphs",
+ "labels": [
+  {
+   "id": "qasper-de580e43614ee38d2d9fc6263ff96e6ca2b54eb5",
+   "category": "defensible",
+   "note": "lists Snopes topic categories; references give source types (blogs, news, social media)"
+  },
+  {
+   "id": "qasper-c53b036eff430a9d0449fb50b8d2dc9d2679d9fe",
+   "category": "incomplete",
+   "note": "gives the character-level gains only; references also give word-level gains"
+  },
+  {
+   "id": "qasper-1a0794ebbc9ee61bbb7ef2422d576a10576d9d96",
+   "category": "reworded",
+   "note": "'ASL recognition' vs 'American Sign Language recognition'"
+  },
+  {
+   "id": "qasper-80bb07e553449bde9ac0ff35fcc718d7c161f2d4",
+   "category": "incomplete",
+   "note": "training-set size 20214; references give totals (21214, 23315)"
+  },
+  {
+   "id": "qasper-a0d45b71feb74774cfdc0d5c6e23cd41bc6bc1f2",
+   "category": "defensible",
+   "note": "ELIZA, which the paper names first; references point to ESPRIT SUNDIAL"
+  },
+  {
+   "id": "qasper-3a01dc85ac983002fd631f1c28fc1cbe16094c24",
+   "category": "wrong_span",
+   "note": "a detail of the matching step instead of the memory module / extra LSTM"
+  },
+  {
+   "id": "qasper-38055717edf833566d912f14137b92a1d9c4f65a",
+   "category": "incomplete",
+   "note": "'Transformer' without the 6-layer / 1024-unit details"
+  },
+  {
+   "id": "qasper-90756bdcd812b7ecc1c5df2298aa7561fd2eb02c",
+   "category": "wrong_yesno",
+   "note": "Yes; references No"
+  },
+  {
+   "id": "qasper-3ea82a5ca495ffbd1e30e8655aef1be4ba423efe",
+   "category": "reworded",
+   "note": "verbatim sentence; reference paraphrases it"
+  },
+  {
+   "id": "qasper-9f1e60ee86a5c46abe75b67ef369bf92a5090568",
+   "category": "wrong_span",
+   "note": "23.6% gain over a baseline instead of 10.3% / 5.3% over the previous state of the art"
+  },
+  {
+   "id": "qasper-cb029240d4dedde74fcafad6a46c1cfc2621b934",
+   "category": "wrong_span",
+   "note": "'PFC network' does not say how; references conflict"
+  },
+  {
+   "id": "qasper-a51c680a63ee393792d885f66de75484dc6bc9bc",
+   "category": "wrong_yesno",
+   "note": "Yes; references No (the cited paragraph describes component tests, so arguable)"
+  },
+  {
+   "id": "qasper-23cbf6ab365c1eb760b565d8ba51fb3f06257d62",
+   "category": "wrong_abstain",
+   "note": "abstained; B4's answer matches a reference"
+  },
+  {
+   "id": "qasper-e3c44964eb6ddc554901244eb6595f26a9bae47e",
+   "category": "wrong_span",
+   "note": "how the threshold is derived instead of its values (0.76, 0.67) in the results"
+  },
+  {
+   "id": "qasper-54002c15493d4082d352a66fb9465d65bfe9ddca",
+   "category": "overlong",
+   "note": "long list that starts with the two reference items (attention, bilinear pooling)"
+  },
+  {
+   "id": "qasper-e8fa4303b36a47a5c87f862458442941bbdff7d9",
+   "category": "defensible",
+   "note": "NMT architecture components; references list MT approaches"
+  },
+  {
+   "id": "qasper-27d7a30e42921e77cfffafac5cb0d16ce5a7df99",
+   "category": "reworded",
+   "note": "'Long Short-Term Memory Network (LSTM)' vs 'LSTM'"
+  },
+  {
+   "id": "qasper-cf0b7d8a2449d04078f69ec9717a547adfb67d17",
+   "category": "overlong",
+   "note": "long list from related work; references come from the results section"
+  },
+  {
+   "id": "qasper-3b8da74f5b359009d188cec02adfe4b9d46a768f",
+   "category": "incomplete",
+   "note": "'F1 value' vs precision, recall and F1"
+  },
+  {
+   "id": "qasper-f13a5b6a67a9b10fde68e8b33792879b8146102c",
+   "category": "wrong_span",
+   "note": "generic phrase instead of the clause-emotion distance feature"
+  },
+  {
+   "id": "qasper-9aabcba3d44ee7d0bbf6a2c019ab9e0f02fab244",
+   "category": "wrong_yesno",
+   "note": "Yes; references No"
+  },
+  {
+   "id": "qasper-f0afc116809b70528226d37190e8e79e1e9cd11e",
+   "category": "reworded",
+   "note": "'publicly-available Autshumato parallel corpora' vs 'Autshumato'"
+  },
+  {
+   "id": "qasper-a97137318025a6642ed0634f7159255270ba3d4f",
+   "category": "missed_abstain",
+   "note": "Yes; both references Unanswerable"
+  },
+  {
+   "id": "qasper-6c05376cd0f011e00d1ada0254f6db808f33c3b7",
+   "category": "defensible",
+   "note": "reasonable answer; references conflict (Unanswerable / Yes)"
+  },
+  {
+   "id": "qasper-2ae66798333b905172e2c0954e9808662ab7f221",
+   "category": "wrong_abstain",
+   "note": "abstained; both readers' answers match a reference"
+  },
+  {
+   "id": "qasper-4e59808a7f73ac499b9838d3c0ce814196a02473",
+   "category": "wrong_abstain",
+   "note": "abstained; B2's answer is close to a reference"
+  },
+  {
+   "id": "qasper-344238de7208902f7b3a46819cc6d83cc37448a0",
+   "category": "format",
+   "note": "B2 output degenerated into a list of paragraph numbers; B4 answered Yes (correct)"
+  },
+  {
+   "id": "qasper-bd817a520a62ddd77e65e74e5a7e9006cdfb19b3",
+   "category": "overlong",
+   "note": "copied the layer description instead of giving a count"
+  },
+  {
+   "id": "qasper-b6e97d1b1565732b1b3f1d74e6d2800dd21be37a",
+   "category": "wrong_span",
+   "note": "describes the models tested instead of the perplexity results"
+  },
+  {
+   "id": "qasper-7bd24920163a4801b34d0a50aed957ba8efed0ab",
+   "category": "table_only",
+   "note": "abstained; the dataset sizes appear only in a table"
+  }
+ ],
+ "counts": {
+  "defensible": 4,
+  "incomplete": 4,
+  "reworded": 4,
+  "wrong_span": 6,
+  "wrong_yesno": 3,
+  "wrong_abstain": 3,
+  "overlong": 3,
+  "missed_abstain": 1,
+  "format": 1,
+  "table_only": 1
+ },
+ "n_fail_seed0": 201,
+ "fail_where_another_action_scores_ge_0.5": 53
+}

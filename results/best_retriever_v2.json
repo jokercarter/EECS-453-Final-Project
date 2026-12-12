@@ -1,0 +1,6 @@
+{
+  "_note": "Chosen on dev (results/recall_v2_dev.json) before any test run, 2026-11-30 13:50: highest dev R@3, ties broken by R@1. Retrieval files: INDEX/ret_{ds}_{split}_<value>.json",
+  "obqa": "v2-llm+fused",
+  "qasper": "v2-llm",
+  "md2d": "v2-llm+ce+fused"
+}

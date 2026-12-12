@@ -1,0 +1,9 @@
+[
+ {"name": "smoke_probe", "module": "smoke", "args": ["--out", "/kaggle/working/out/smoke"], "mem": 14.5},
+ {"name": "a0_mini", "module": "infer", "mem": 4.8,
+  "args": ["--split", "dev", "--n", "30", "--ctx", "R", "--fmt", "A", "--adapter", "qlora_raft_2ds", "--out", "/kaggle/working/out/a0_mini"]},
+ {"name": "w_ea_mini", "module": "infer", "mem": 4.8,
+  "args": ["--split", "dev", "--n", "12", "--ctx", "W", "--fmt", "EA", "--cap", "8000", "--out", "/kaggle/working/out/w_ea_mini"]},
+ {"name": "train_mini", "module": "train", "mem": 4.8,
+  "args": ["--ctx", "WH", "--fmt", "TEA", "--n", "48", "--accum", "8", "--max_steps", "3", "--cap", "8000", "--out", "/kaggle/working/out/train_mini"]}
+]

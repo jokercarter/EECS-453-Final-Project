@@ -1,0 +1,27 @@
+{
+  "random": {
+    "dev_acc": 0.25,
+    "test_acc": 0.25,
+    "C": null
+  },
+  "ir_fact": {
+    "dev_acc": 0.3,
+    "test_acc": 0.332,
+    "C": null
+  },
+  "lr": {
+    "dev_acc": 0.446,
+    "test_acc": 0.45,
+    "C": 10
+  },
+  "svm": {
+    "dev_acc": 0.46,
+    "test_acc": 0.444,
+    "C": 1
+  },
+  "lr_nofacts": {
+    "dev_acc": 0.434,
+    "test_acc": 0.432,
+    "C": 0.01
+  }
+}

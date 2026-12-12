@@ -1,0 +1,158 @@
+[
+ {
+  "name": "tr_w_ea",
+  "module": "train",
+  "mem": 8.9,
+  "gpu": 0,
+  "args": [
+   "--ctx",
+   "W",
+   "--fmt",
+   "EA",
+   "--n",
+   "1200",
+   "--seed",
+   "0",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/tr_w_ea"
+  ]
+ },
+ {
+  "name": "tr_wh_tea",
+  "module": "train",
+  "mem": 8.9,
+  "gpu": 1,
+  "args": [
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--n",
+   "1200",
+   "--seed",
+   "0",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/tr_wh_tea"
+  ]
+ },
+ {
+  "name": "zs_w_ea",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "W",
+   "--fmt",
+   "EA",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/zs_w_ea"
+  ],
+  "gpu": 0
+ },
+ {
+  "name": "zs_wh_tea",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/zs_wh_tea"
+  ],
+  "gpu": 1
+ },
+ {
+  "name": "zs_w_a",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "W",
+   "--fmt",
+   "A",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/zs_w_a"
+  ],
+  "gpu": 0
+ },
+ {
+  "name": "zs_wh_a",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "A",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/zs_wh_a"
+  ],
+  "gpu": 1
+ },
+ {
+  "name": "ev_w_ea",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "W",
+   "--fmt",
+   "EA",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/ev_w_ea",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea"
+  ],
+  "after": [
+   "tr_w_ea"
+  ]
+ },
+ {
+  "name": "ev_wh_tea",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/ev_wh_tea",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea"
+  ],
+  "after": [
+   "tr_wh_tea"
+  ]
+ }
+]

@@ -1,0 +1,16 @@
+{
+ "a": "results/test/c4_seedmean.json:fused",
+ "b": "results/posthoc/same_b4.json:fused",
+ "n_questions": 500,
+ "n_papers": 293,
+ "mean_a": 59.63629127099714,
+ "mean_b": 59.45595779491787,
+ "diff": 0.18033347607928113,
+ "ci95": [
+  -1.4941920136123066,
+  1.8775708406304412
+ ],
+ "p_two_sided": 0.822,
+ "resamples": 10000,
+ "seed": 0
+}

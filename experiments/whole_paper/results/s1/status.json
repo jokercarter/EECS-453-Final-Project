@@ -1,0 +1,53 @@
+{
+ "elapsed_h": 11.184,
+ "jobs": {
+  "tr_w_ea": {
+   "state": "done",
+   "rc": 0,
+   "gpu": 0,
+   "hours": 7.998
+  },
+  "tr_wh_tea": {
+   "state": "done",
+   "rc": 0,
+   "gpu": 1,
+   "hours": 9.117
+  },
+  "zs_w_ea": {
+   "state": "done",
+   "rc": 0,
+   "gpu": 0,
+   "hours": 2.747
+  },
+  "zs_wh_tea": {
+   "state": "done",
+   "rc": 0,
+   "gpu": 1,
+   "hours": 3.211
+  },
+  "zs_w_a": {
+   "state": "done",
+   "rc": 0,
+   "gpu": 0,
+   "hours": 1.608
+  },
+  "zs_wh_a": {
+   "state": "done",
+   "rc": 0,
+   "gpu": 1,
+   "hours": 1.758
+  },
+  "ev_w_ea": {
+   "state": "done",
+   "rc": 0,
+   "gpu": 0,
+   "hours": 1.492
+  },
+  "ev_wh_tea": {
+   "state": "done",
+   "rc": 0,
+   "gpu": 1,
+   "hours": 2.064
+  }
+ }
+}

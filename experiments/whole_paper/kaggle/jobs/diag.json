@@ -1,0 +1,6 @@
+[
+ {"name": "diag_fp16", "module": "diag", "mem": 14.0,
+  "args": ["--out", "/kaggle/working/out/diag", "--dtype", "fp16", "--lengths", "1500", "4000", "8000", "12000", "--reps", "12", "--kernels"]},
+ {"name": "diag_bf16", "module": "diag", "mem": 14.0,
+  "args": ["--out", "/kaggle/working/out/diag", "--dtype", "bf16", "--lengths", "1500", "4000", "--reps", "4"]}
+]

@@ -1,0 +1,55 @@
+[infer] W/A dev shard 0/1: 1005 rows, 1005 to do
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<06:33,  1.01it/s]Loading weights:   1%|          | 3/398 [00:01<02:08,  3.07it/s]Loading weights:   1%|▏         | 5/398 [00:01<01:20,  4.88it/s]Loading weights:   3%|▎         | 11/398 [00:01<00:29, 13.12it/s]Loading weights:   4%|▍         | 15/398 [00:01<00:22, 16.94it/s]Loading weights:   6%|▌         | 22/398 [00:01<00:14, 26.60it/s]Loading weights:   7%|▋         | 27/398 [00:01<00:14, 25.76it/s]Loading weights:   9%|▉         | 36/398 [00:02<00:10, 34.88it/s]Loading weights:  10%|█         | 41/398 [00:02<00:10, 32.69it/s]Loading weights:  12%|█▏        | 47/398 [00:02<00:09, 37.01it/s]Loading weights:  13%|█▎        | 52/398 [00:02<00:09, 36.68it/s]Loading weights:  15%|█▍        | 58/398 [00:02<00:08, 41.07it/s]Loading weights:  16%|█▌        | 63/398 [00:02<00:08, 39.62it/s]Loading weights:  17%|█▋        | 69/398 [00:02<00:07, 41.68it/s]Loading weights:  19%|█▊        | 74/398 [00:03<00:08, 38.06it/s]Loading weights:  20%|██        | 80/398 [00:03<00:08, 39.73it/s]Loading weights:  21%|██▏       | 85/398 [00:03<00:08, 37.66it/s]Loading weights:  23%|██▎       | 91/398 [00:03<00:07, 42.16it/s]Loading weights:  24%|██▍       | 96/398 [00:03<00:08, 35.84it/s]Loading weights:  26%|██▌       | 102/398 [00:03<00:07, 38.62it/s]Loading weights:  27%|██▋       | 107/398 [00:03<00:07, 37.14it/s]Loading weights:  28%|██▊       | 113/398 [00:04<00:07, 37.39it/s]Loading weights:  29%|██▉       | 117/398 [00:04<00:08, 33.77it/s]Loading weights:  31%|███       | 124/398 [00:04<00:07, 35.66it/s]Loading weights:  32%|███▏      | 128/398 [00:04<00:08, 31.57it/s]Loading weights:  34%|███▍      | 135/398 [00:04<00:06, 37.92it/s]Loading weights:  35%|███▍      | 139/398 [00:04<00:07, 35.34it/s]Loading weights:  37%|███▋      | 146/398 [00:04<00:06, 40.66it/s]Loading weights:  38%|███▊      | 151/398 [00:05<00:06, 37.41it/s]Loading weights:  39%|███▉      | 157/398 [00:05<00:06, 36.87it/s]Loading weights:  40%|████      | 161/398 [00:05<00:07, 33.78it/s]Loading weights:  42%|████▏     | 168/398 [00:05<00:06, 38.07it/s]Loading weights:  43%|████▎     | 172/398 [00:05<00:07, 31.13it/s]Loading weights:  45%|████▍     | 179/398 [00:05<00:05, 36.67it/s]Loading weights:  46%|████▌     | 183/398 [00:06<00:06, 35.59it/s]Loading weights:  48%|████▊     | 190/398 [00:06<00:04, 41.98it/s]Loading weights:  49%|████▉     | 195/398 [00:06<00:05, 36.65it/s]Loading weights:  51%|█████     | 201/398 [00:06<00:04, 40.72it/s]Loading weights:  52%|█████▏    | 206/398 [00:06<00:05, 36.85it/s]Loading weights:  53%|█████▎    | 212/398 [00:06<00:04, 40.48it/s]Loading weights:  55%|█████▍    | 217/398 [00:06<00:05, 35.25it/s]Loading weights:  56%|█████▌    | 223/398 [00:07<00:04, 39.24it/s]Loading weights:  57%|█████▋    | 228/398 [00:07<00:04, 37.70it/s]Loading weights:  59%|█████▉    | 234/398 [00:07<00:04, 39.07it/s]Loading weights:  60%|██████    | 239/398 [00:07<00:04, 31.88it/s]Loading weights:  62%|██████▏   | 245/398 [00:07<00:04, 36.59it/s]Loading weights:  63%|██████▎   | 250/398 [00:07<00:04, 35.67it/s]Loading weights:  64%|██████▍   | 256/398 [00:07<00:03, 39.57it/s]Loading weights:  66%|██████▌   | 261/398 [00:08<00:03, 36.07it/s]Loading weights:  67%|██████▋   | 267/398 [00:08<00:03, 37.87it/s]Loading weights:  68%|██████▊   | 271/398 [00:08<00:03, 35.30it/s]Loading weights:  70%|██████▉   | 278/398 [00:08<00:02, 40.04it/s]Loading weights:  71%|███████   | 283/398 [00:08<00:03, 36.83it/s]Loading weights:  73%|███████▎  | 289/398 [00:08<00:02, 39.03it/s]Loading weights:  74%|███████▎  | 293/398 [00:09<00:03, 32.45it/s]Loading weights:  75%|███████▌  | 300/398 [00:09<00:02, 37.69it/s]Loading weights:  76%|███████▋  | 304/398 [00:09<00:02, 31.62it/s]Loading weights:  78%|███████▊  | 311/398 [00:09<00:02, 34.64it/s]Loading weights:  79%|███████▉  | 315/398 [00:09<00:02, 31.12it/s]Loading weights:  81%|████████  | 322/398 [00:09<00:02, 36.27it/s]Loading weights:  82%|████████▏ | 326/398 [00:09<00:02, 33.39it/s]Loading weights:  84%|████████▎ | 333/398 [00:10<00:01, 38.80it/s]Loading weights:  85%|████████▍ | 338/398 [00:10<00:01, 37.33it/s]Loading weights:  86%|████████▋ | 344/398 [00:10<00:01, 40.96it/s]Loading weights:  88%|████████▊ | 349/398 [00:10<00:01, 38.73it/s]Loading weights:  89%|████████▉ | 355/398 [00:10<00:01, 42.06it/s]Loading weights:  90%|█████████ | 360/398 [00:10<00:00, 39.31it/s]Loading weights:  92%|█████████▏| 366/398 [00:10<00:00, 37.98it/s]Loading weights:  93%|█████████▎| 370/398 [00:11<00:00, 34.15it/s]Loading weights:  95%|█████████▍| 377/398 [00:11<00:00, 37.00it/s]Loading weights:  96%|█████████▌| 381/398 [00:11<00:00, 34.88it/s]Loading weights:  97%|█████████▋| 388/398 [00:11<00:00, 40.75it/s]Loading weights:  99%|█████████▊| 393/398 [00:11<00:00, 38.93it/s]Loading weights: 100%|██████████| 398/398 [00:11<00:00, 33.94it/s]
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  1/1005 12.4s/q tok 5768 reused 0 forced_skipped 1 peak 3.44GB
+  21/1005 6.5s/q tok 3875 reused 24 forced_skipped 21 peak 4.41GB
+  41/1005 6.1s/q tok 3506 reused 24 forced_skipped 41 peak 4.41GB
+  61/1005 6.1s/q tok 6660 reused 6600 forced_skipped 61 peak 4.41GB
+  81/1005 6.3s/q tok 5942 reused 5886 forced_skipped 80 peak 4.41GB
+  101/1005 6.3s/q tok 2867 reused 24 forced_skipped 98 peak 4.41GB
+  121/1005 6.2s/q tok 3447 reused 3387 forced_skipped 113 peak 4.41GB
+  141/1005 6.3s/q tok 11934 reused 11877 forced_skipped 132 peak 4.41GB
+  161/1005 6.4s/q tok 4263 reused 4206 forced_skipped 149 peak 4.43GB
+  181/1005 6.3s/q tok 3289 reused 3231 forced_skipped 169 peak 4.43GB
+  201/1005 6.0s/q tok 3724 reused 3664 forced_skipped 185 peak 4.43GB
+  221/1005 6.0s/q tok 5421 reused 5361 forced_skipped 204 peak 4.43GB
+  241/1005 5.9s/q tok 5160 reused 5099 forced_skipped 224 peak 4.43GB
+  261/1005 6.0s/q tok 9427 reused 9356 forced_skipped 242 peak 4.43GB
+  281/1005 6.0s/q tok 7030 reused 24 forced_skipped 260 peak 4.43GB
+  301/1005 6.0s/q tok 6174 reused 6116 forced_skipped 279 peak 4.43GB
+  321/1005 5.9s/q tok 4255 reused 4193 forced_skipped 299 peak 4.43GB
+  341/1005 5.9s/q tok 7300 reused 7241 forced_skipped 318 peak 4.43GB
+  361/1005 5.9s/q tok 3981 reused 3926 forced_skipped 337 peak 4.43GB
+  381/1005 5.9s/q tok 3098 reused 3039 forced_skipped 357 peak 4.43GB
+  401/1005 5.9s/q tok 4848 reused 4792 forced_skipped 376 peak 4.43GB
+  421/1005 6.0s/q tok 11909 reused 24 forced_skipped 395 peak 4.43GB
+  441/1005 6.0s/q tok 6712 reused 6644 forced_skipped 412 peak 4.43GB
+  461/1005 5.9s/q tok 3336 reused 3280 forced_skipped 427 peak 4.43GB
+  481/1005 5.9s/q tok 3922 reused 3857 forced_skipped 447 peak 4.43GB
+  501/1005 5.8s/q tok 5825 reused 5763 forced_skipped 465 peak 4.43GB
+  521/1005 5.8s/q tok 5423 reused 24 forced_skipped 485 peak 4.43GB
+  541/1005 5.8s/q tok 11357 reused 24 forced_skipped 500 peak 4.43GB
+  561/1005 5.8s/q tok 5152 reused 5094 forced_skipped 518 peak 4.43GB
+  581/1005 5.8s/q tok 5326 reused 5263 forced_skipped 534 peak 4.43GB
+  601/1005 5.8s/q tok 3713 reused 3648 forced_skipped 550 peak 4.43GB
+  621/1005 5.7s/q tok 7143 reused 7081 forced_skipped 567 peak 4.43GB
+  641/1005 5.7s/q tok 4325 reused 4268 forced_skipped 587 peak 4.43GB
+  661/1005 5.7s/q tok 3910 reused 3852 forced_skipped 606 peak 4.43GB
+  681/1005 5.8s/q tok 3185 reused 3121 forced_skipped 626 peak 4.43GB
+  701/1005 5.8s/q tok 7920 reused 24 forced_skipped 646 peak 4.43GB
+  721/1005 5.8s/q tok 7160 reused 24 forced_skipped 665 peak 4.43GB
+  741/1005 5.8s/q tok 3390 reused 3331 forced_skipped 683 peak 4.43GB
+  761/1005 5.8s/q tok 6431 reused 6361 forced_skipped 703 peak 4.43GB
+  781/1005 5.7s/q tok 7864 reused 7803 forced_skipped 723 peak 4.43GB
+  801/1005 5.7s/q tok 3324 reused 3267 forced_skipped 743 peak 4.43GB
+  821/1005 5.7s/q tok 5825 reused 5767 forced_skipped 763 peak 4.43GB
+  841/1005 5.7s/q tok 7636 reused 24 forced_skipped 781 peak 4.43GB
+  861/1005 5.7s/q tok 11016 reused 10957 forced_skipped 800 peak 4.43GB
+  881/1005 5.7s/q tok 4218 reused 4159 forced_skipped 818 peak 4.43GB
+  901/1005 5.7s/q tok 4336 reused 4278 forced_skipped 836 peak 4.43GB
+  921/1005 5.7s/q tok 2790 reused 2726 forced_skipped 854 peak 4.44GB
+  941/1005 5.7s/q tok 3713 reused 3658 forced_skipped 872 peak 4.44GB
+  961/1005 5.7s/q tok 7966 reused 24 forced_skipped 892 peak 4.44GB
+  981/1005 5.7s/q tok 4086 reused 4024 forced_skipped 911 peak 4.44GB
+  1001/1005 5.7s/q tok 6433 reused 6370 forced_skipped 930 peak 4.44GB

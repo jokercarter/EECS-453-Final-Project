@@ -1,0 +1,16 @@
+{
+ "a": "results/test/c4_seedmean.json:fused",
+ "b": "results/test/cur_seeds.json:cur_s1_tau",
+ "n_questions": 500,
+ "n_papers": 293,
+ "mean_a": 59.63629127099714,
+ "mean_b": 55.040220049863855,
+ "diff": 4.596071221133291,
+ "ci95": [
+  1.3571293453275857,
+  7.771613503324949
+ ],
+ "p_two_sided": 0.0066,
+ "resamples": 10000,
+ "seed": 0
+}

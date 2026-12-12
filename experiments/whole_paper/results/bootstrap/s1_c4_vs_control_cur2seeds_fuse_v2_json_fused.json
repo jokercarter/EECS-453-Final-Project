@@ -1,0 +1,16 @@
+{
+ "a": "results/test/s1_c4.json:fused",
+ "b": "results/control_cur2seeds/fuse_v2.json:fused",
+ "n_questions": 500,
+ "n_papers": 293,
+ "mean_a": 59.73059346078969,
+ "mean_b": 55.61792917393016,
+ "diff": 4.112664286859524,
+ "ci95": [
+  0.7553860199396667,
+  7.393864541018533
+ ],
+ "p_two_sided": 0.0134,
+ "resamples": 10000,
+ "seed": 0
+}

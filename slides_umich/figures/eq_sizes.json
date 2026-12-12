@@ -1,0 +1,122 @@
+{
+ "eq_bm25": {
+  "w": 2.4216666751437717,
+  "h": 0.8530555301242404,
+  "pt": 12.5,
+  "latex": "\\begin{gathered}s(q,d)=\\sum_{t\\in q}\\mathrm{IDF}(t)\\,\\frac{(k_1+1)\\,f_{t,d}}{f_{t,d}+k_1 B_d}\\\\[1pt]\\text{\\fontsize{11}{13}\\selectfont\\color[HTML]{5B6576}$B_d=1-b+b\\,|d|/\\overline{|d|}$}\\end{gathered}"
+ },
+ "eq_bm25_par": {
+  "w": 1.416805585225423,
+  "h": 0.17694444126553005,
+  "pt": 11.5,
+  "latex": "k_1=1.5,\\quad b=0.75"
+ },
+ "eq_bi": {
+  "w": 2.357222239176432,
+  "h": 0.5508333312140571,
+  "pt": 13.5,
+  "latex": "\\mathcal{L}_{\\mathrm{bi}}=-\\log\\frac{e^{20\\cos(q,\\,d^{+})}}{\\sum_{d\\in\\mathcal{B}(q)}e^{20\\cos(q,\\,d)}}"
+ },
+ "eq_ce": {
+  "w": 2.2259722815619574,
+  "h": 0.4984722137451172,
+  "pt": 12.5,
+  "latex": "\\begin{aligned}\\mathcal{L}_{\\mathrm{ce}}&=-y\\log\\sigma(s)\\\\[-1pt]&\\phantom{=}\\;-(1-y)\\log\\bigl(1-\\sigma(s)\\bigr)\\end{aligned}"
+ },
+ "eq_llm": {
+  "w": 1.524722205268012,
+  "h": 0.1998611158794827,
+  "pt": 13,
+  "latex": "s(q,d)=z_{\\mathrm{Yes}}-z_{\\mathrm{No}}"
+ },
+ "eq_rrf": {
+  "w": 2.4709722730848522,
+  "h": 0.6363888846503364,
+  "pt": 15,
+  "latex": "s(d)=\\sum_{m\\in\\mathcal{M}}\\frac{1}{60+\\mathrm{rank}_m(d)}"
+ },
+ "eq_lora": {
+  "w": 2.463472154405382,
+  "h": 0.6118055449591743,
+  "pt": 22,
+  "latex": "h=W_0\\,x+\\frac{\\alpha}{r}\\,B A\\,x"
+ },
+ "eq_W0dim": {
+  "w": 0.8843055301242404,
+  "h": 0.22472222646077475,
+  "pt": 13,
+  "latex": "W_0\\in\\mathbb{R}^{d\\times m}"
+ },
+ "eq_Bdim": {
+  "w": 0.7386111153496636,
+  "h": 0.18694444497426352,
+  "pt": 13,
+  "latex": "B\\in\\mathbb{R}^{d\\times r}"
+ },
+ "eq_Adim": {
+  "w": 1.4312500423855252,
+  "h": 0.1930555502573649,
+  "pt": 13,
+  "latex": "A\\in\\mathbb{R}^{r\\times m},\\ \\ r=16"
+ },
+ "eq_mc": {
+  "w": 1.7318055894639757,
+  "h": 0.3715277777777778,
+  "pt": 13,
+  "latex": "\\hat{y}=\\operatorname*{arg\\,max}_{\\ell\\in\\{\\mathrm{A},\\mathrm{B},\\mathrm{C},\\mathrm{D}\\}}\\,p_\\theta(\\ell\\mid x)"
+ },
+ "eq_gen": {
+  "w": 2.11624993218316,
+  "h": 0.34444443384806317,
+  "pt": 13,
+  "latex": "y_t=\\operatorname*{arg\\,max}_{v}\\,p_\\theta(v\\mid x,\\,y_{<t})"
+ },
+ "eq_dl_pred": {
+  "w": 1.72875001695421,
+  "h": 0.2473611036936442,
+  "pt": 13.5,
+  "latex": "\\hat{F}_a(q)=\\hat{w}_a^{\\top}\\phi(q)+\\hat{b}_a"
+ },
+ "eq_dl_arg": {
+  "w": 1.759444448682997,
+  "h": 0.39152778519524467,
+  "pt": 13.5,
+  "latex": "\\hat{a}(q)=\\operatorname*{arg\\,max}_{a\\in\\mathcal{A}}\\,\\hat{F}_a(q)"
+ },
+ "eq_dl_set": {
+  "w": 2.6658333672417536,
+  "h": 0.17500000529819065,
+  "pt": 11,
+  "latex": "\\mathcal{A}=\\{\\text{Unanswerable},\\ \\text{B2's answer},\\ \\text{B4's}\\}"
+ },
+ "eq_rrf_set": {
+  "w": 2.5084722306993275,
+  "h": 0.19430555237664116,
+  "pt": 12.5,
+  "latex": "\\mathcal{M}=\\{\\text{LLM judge},\\ \\text{cross-encoder}\\}"
+ },
+ "eq_dl_sig": {
+  "w": 2.396805657280816,
+  "h": 0.1998611158794827,
+  "pt": 13,
+  "latex": "\\text{\\fontspec{Calibri}\\bfseries 29 features }\\symbf{\\phi}(q)\\text{\\fontspec{Calibri}\\bfseries\\ from one pass}"
+ },
+ "eq_bi_note": {
+  "w": 2.4715277353922525,
+  "h": 0.19125000635782877,
+  "pt": 11.5,
+  "latex": "d^{+}\\T{: gold;\\ }\\mathcal{B}(q)\\T{: passages in the batch}"
+ },
+ "eq_ce_note": {
+  "w": 2.533611085679796,
+  "h": 0.1773611174689399,
+  "pt": 11.5,
+  "latex": "y=1\\T{\\ gold, }y=0\\T{\\ hard negative (1 : 7)}"
+ },
+ "eq_llm_note": {
+  "w": 2.065694385104709,
+  "h": 0.16986110475328234,
+  "pt": 11.5,
+  "latex": "z\\T{: next-token logit; one 4B pass}"
+ }
+}

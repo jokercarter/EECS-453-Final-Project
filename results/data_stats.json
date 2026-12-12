@@ -1,0 +1,115 @@
+{
+ "obqa": {
+  "passages": 1326,
+  "passage_words_median": 9.0,
+  "train": {
+   "n": 4957,
+   "q_words": 10.709703449667137,
+   "ans_words": 1.0,
+   "with_gold": 1.0
+  },
+  "dev": {
+   "n": 500,
+   "q_words": 10.326,
+   "ans_words": 1.0,
+   "with_gold": 1.0
+  },
+  "test": {
+   "n": 500,
+   "q_words": 10.304,
+   "ans_words": 1.0,
+   "with_gold": 1.0
+  }
+ },
+ "qasper": {
+  "passages": 92914,
+  "passage_words_median": 54.0,
+  "papers": 1585,
+  "passages_per_paper_median": 52.0,
+  "train": {
+   "n": 2593,
+   "q_words": 8.381025838796761,
+   "ans_words": 12.243347473968376,
+   "with_gold": 0.8627072888546086,
+   "types": {
+    "abstractive": 610,
+    "extractive": 1314,
+    "boolean": 397,
+    "none": 272
+   },
+   "papers": 888
+  },
+  "dev": {
+   "n": 1005,
+   "q_words": 7.957213930348258,
+   "ans_words": 11.451741293532338,
+   "with_gold": 0.918407960199005,
+   "types": {
+    "extractive": 530,
+    "abstractive": 264,
+    "boolean": 116,
+    "none": 95
+   },
+   "papers": 281
+  },
+  "test": {
+   "n": 1451,
+   "q_words": 7.832529290144728,
+   "ans_words": 10.786354238456237,
+   "with_gold": 0.9310820124052378,
+   "types": {
+    "extractive": 732,
+    "abstractive": 371,
+    "none": 139,
+    "boolean": 209
+   },
+   "papers": 416
+  }
+ },
+ "md2d": {
+  "passages": 5187,
+  "passage_words_median": 83.0,
+  "train": {
+   "n": 19287,
+   "q_words": 12.385233577020792,
+   "ans_words": 20.276144553326073,
+   "with_gold": 0.9980816093741899,
+   "dialogues": 3127,
+   "hist_turns": 6.207186187587494,
+   "domains": {
+    "dmv": 5510,
+    "ssa": 4510,
+    "va": 5581,
+    "studentaid": 3686
+   }
+  },
+  "dev": {
+   "n": 2164,
+   "q_words": 12.185304990757857,
+   "ans_words": 19.953789279112755,
+   "with_gold": 0.9990757855822551,
+   "dialogues": 347,
+   "hist_turns": 6.25554528650647,
+   "domains": {
+    "dmv": 625,
+    "ssa": 483,
+    "va": 657,
+    "studentaid": 399
+   }
+  },
+  "test": {
+   "n": 4201,
+   "q_words": 12.190668888359914,
+   "ans_words": 19.291121161628183,
+   "with_gold": 0.9992858843132587,
+   "dialogues": 661,
+   "hist_turns": 6.277076886455606,
+   "domains": {
+    "dmv": 1067,
+    "ssa": 1092,
+    "va": 1227,
+    "studentaid": 815
+   }
+  }
+ }
+}

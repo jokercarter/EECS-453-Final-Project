@@ -1,0 +1,250 @@
+{
+ "tau": 0.28,
+ "threshold_vs_greedy": {
+  "diff": -0.0032528206464523812,
+  "lo": -0.02188205158775742,
+  "hi": 0.014935783059955573,
+  "p": 0.7408
+ },
+ "greedy_abstain": 0.242,
+ "final_abstain": 0.11,
+ "scores": {
+  "final": {
+   "obqa": 90.8,
+   "qasper": 53.7
+  },
+  "A_base": {
+   "obqa": 78.8,
+   "qasper": 21.2
+  },
+  "B_std_rag": {
+   "obqa": 84.0,
+   "qasper": 42.6
+  },
+  "B2_base_my_retriever": {
+   "obqa": 86.4,
+   "qasper": 49.3
+  },
+  "C_qlora_no_passages": {
+   "obqa": 88.2,
+   "qasper": 25.8
+  },
+  "D_qlora_std_retriever": {
+   "obqa": 90.6,
+   "qasper": 46.3
+  },
+  "D_qlora_my_retriever": {
+   "obqa": 91.0,
+   "qasper": 51.8
+  },
+  "Dp_raft_std_retriever": {
+   "obqa": 90.8,
+   "qasper": 48.5
+  },
+  "Dp_raft_my_retriever_greedy": {
+   "obqa": 90.8,
+   "qasper": 54.0
+  },
+  "gold_passages_raft": {
+   "obqa": 91.6,
+   "qasper": 57.1
+  }
+ },
+ "vs_final": {
+  "A_base": {
+   "obqa": {
+    "diff": 12.0,
+    "p": 0.0,
+    "ci": [
+     8.6,
+     15.6
+    ]
+   },
+   "qasper": {
+    "diff": 32.5,
+    "p": 0.0,
+    "ci": [
+     28.1,
+     36.9
+    ]
+   }
+  },
+  "B_std_rag": {
+   "obqa": {
+    "diff": 6.8,
+    "p": 0.0,
+    "ci": [
+     3.8,
+     9.8
+    ]
+   },
+   "qasper": {
+    "diff": 11.1,
+    "p": 0.0,
+    "ci": [
+     7.6,
+     14.7
+    ]
+   }
+  },
+  "B2_base_my_retriever": {
+   "obqa": {
+    "diff": 4.4,
+    "p": 0.0014,
+    "ci": [
+     1.6,
+     7.2
+    ]
+   },
+   "qasper": {
+    "diff": 4.4,
+    "p": 0.0046,
+    "ci": [
+     1.4,
+     7.4
+    ]
+   }
+  },
+  "C_qlora_no_passages": {
+   "obqa": {
+    "diff": 2.6,
+    "p": 0.0884,
+    "ci": [
+     -0.4,
+     5.6
+    ]
+   },
+   "qasper": {
+    "diff": 27.9,
+    "p": 0.0,
+    "ci": [
+     23.6,
+     32.4
+    ]
+   }
+  },
+  "D_qlora_std_retriever": {
+   "obqa": {
+    "diff": 0.2,
+    "p": 0.9422,
+    "ci": [
+     -2.2,
+     2.6
+    ]
+   },
+   "qasper": {
+    "diff": 7.4,
+    "p": 0.0002,
+    "ci": [
+     3.9,
+     11.0
+    ]
+   }
+  },
+  "D_qlora_my_retriever": {
+   "obqa": {
+    "diff": -0.2,
+    "p": 0.9106,
+    "ci": [
+     -2.0,
+     1.6
+    ]
+   },
+   "qasper": {
+    "diff": 2.0,
+    "p": 0.198,
+    "ci": [
+     -1.1,
+     5.1
+    ]
+   }
+  },
+  "Dp_raft_std_retriever": {
+   "obqa": {
+    "diff": 0.0,
+    "p": 1.0,
+    "ci": [
+     -2.0,
+     2.0
+    ]
+   },
+   "qasper": {
+    "diff": 5.2,
+    "p": 0.001,
+    "ci": [
+     2.0,
+     8.5
+    ]
+   }
+  },
+  "Dp_raft_my_retriever_greedy": {
+   "obqa": {
+    "diff": 0.0,
+    "p": 1.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "qasper": {
+    "diff": -0.3,
+    "p": 0.7408,
+    "ci": [
+     -2.2,
+     1.5
+    ]
+   }
+  },
+  "gold_passages_raft": {
+   "obqa": {
+    "diff": -0.8,
+    "p": 0.4232,
+    "ci": [
+     -2.4,
+     0.8
+    ]
+   },
+   "qasper": {
+    "diff": -3.4,
+    "p": 0.017,
+    "ci": [
+     -6.0,
+     -0.6
+    ]
+   }
+  }
+ },
+ "recall3": {
+  "obqa": {
+   "standard": 70.4,
+   "mine": 83.0,
+   "variant": "w3-llm+ce2+fused2@3",
+   "n": 500,
+   "p_mcnemar": 5.446803038068455e-12
+  },
+  "qasper": {
+   "standard": 63.0,
+   "mine": 80.7,
+   "variant": "w3-llm+ce2@3",
+   "n": 467,
+   "p_mcnemar": 4.098728148755534e-16
+  }
+ },
+ "train": {
+  "qlora_raft_2ds": {
+   "items": 2400,
+   "minutes": 111.7,
+   "peak_gb": 4.42
+  },
+  "qlora_ret_2ds": {
+   "items": 2400,
+   "minutes": 105.9,
+   "peak_gb": 4.4
+  },
+  "retriever_sec": {
+   "small": 289,
+   "base": 1913,
+   "ce": 274
+  }
+ }
+}
