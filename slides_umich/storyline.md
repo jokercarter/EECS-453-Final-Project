@@ -4,7 +4,7 @@ Logic: three research questions are posed on slide 2; slides 3-8 build what is n
 
 | # | Section | Title | One message | Visual | Notes (words) |
 |---|---|---|---|---|---|
-| 1 | - | Evidence-Grounded Question Answering with a 4B Model | What the project is and the order of the talk. | U-M title slide; four topic chips. | 56 |
+| 1 | - | Evidence-Grounded Question Answering with a 4B Model | What the project is and the order of the talk. | U-M title slide; repository link; four topic chips. | 56 |
 | 2 | Problem | Where standard RAG loses points | Finding (gold passage missed for 30% / 37%) and using (59% / 53% of lost points come with the passage in view) are the two gaps; RQ1, RQ2, and RQ3: skip retrieval by reading the whole paper. | Slim RAG pipeline; mosaic of found/missed × earned/lost score for each dataset; three RQ cards; goal banner. | 132 |
 | 3 | Problem | Two datasets with labeled evidence | Both datasets label the gold passage, so the retriever (RQ1) and the reader (RQ2) can be scored apart; a QASPER paper (median 5.0k tokens) fits in the reader's context (RQ3). | Dataset table; passage-length distributions and QASPER answer-type bars; preprocessing flow. | 93 |
 | 4 | Method | Overview: three improvements, end to end | A better retriever and a tuned reader (together: my tuned RAG, best on OpenBookQA); whole-paper reading (best on QASPER); each learns on train, is set on val and runs once on test. | End-to-end data flow: one lane per improvement, columns train → val → test → score (with the RQ each score answers); blue arrows for what one part passes to the next on val and at test. | 95 |

@@ -505,14 +505,23 @@ text(s, 1.0, 3.38, 11.33, 0.9, "A fine-tuned retriever, a QLoRA-tuned reader, an
      size=22, color=BODY, name="Subtitle")
 text(s, 1.0, 4.3, 11.33, 0.45, "Yuhe Chen   ·   EECS 453 Final Project   ·   Fall 2026", size=16,
      color=MUTED, name="Byline")
+# repository link (clickable): code, results, slides and the recorded talk
+REPO = "https://github.com/jokercarter/EECS-453-Final-Project"
+gh = text(s, 1.0, 4.74, 11.33, 0.4, "Code and results:  ", size=16, color=MUTED, name="Repository link")
+r = gh.text_frame.paragraphs[0].add_run()
+r.text = REPO.replace("https://", "")
+r.font.size = Pt(16)
+r.font.color.rgb = rgb(BLUE)
+r.font.underline = True
+r.hyperlink.address = REPO
 cx = 1.0
 for t in ("OpenBookQA", "QASPER", "Qwen3-4B + QLoRA", "Low GPU memory"):
     w = 0.12 * len(t) * 0.92 + 0.45
-    chip(s, cx, 5.12, w, 0.42, t, fill=PANEL, color=BLUE, size=13, bold=True)
+    chip(s, cx, 5.36, w, 0.42, t, fill=PANEL, color=BLUE, size=13, bold=True)
     cx += w + 0.18
 s.notes_slide.notes_text_frame.text = NOTES[1]
 outline(1, "-", "Evidence-Grounded Question Answering with a 4B Model",
-        "What the project is and the order of the talk.", "U-M title slide; four topic chips.")
+        "What the project is and the order of the talk.", "U-M title slide; repository link; four topic chips.")
 
 # ================================================================ slide 2: problem + RQs
 NOTES[2] = ("Why this problem? As students, we ask AI about papers and science facts, so we need answers we can "
