@@ -400,11 +400,18 @@ def seed_numbers():
     p = fname(S1, "test", "w3best@3")
     if os.path.exists(p):
         T = load_jsonl(p)
-        f = per_item(T, FIN["tau"])
         ids = [r["id"] for r in T]
+        # the seed-1 system uses its own threshold chosen on dev (results/abstain_2ds_seeds.json)
+        tau1 = FIN1["tau"] if FIN1 else FIN["tau"]
+        f = per_item(T, tau1)
         s = paired_bootstrap(np.array([FINAL["qasper"][i] for i in ids], float), np.array(f, float))
-        out["final_s1_qasper"] = {"f1": 100 * float(np.mean(f)), "vs_final_s0": {k: (100 * s[k] if k in ("diff", "lo", "hi") else s[k]) for k in ("diff", "p")},
-                                  "abstain": float(np.mean([r["p_un"] >= FIN["tau"] for r in T]))}
+        out["final_s1_qasper"] = {"tau": tau1, "f1": 100 * float(np.mean(f)),
+                                  "vs_final_s0": {k: (100 * s[k] if k in ("diff", "lo", "hi") else s[k]) for k in ("diff", "p")},
+                                  "abstain": float(np.mean([r["p_un"] >= tau1 for r in T]))}
+        # counterfactual: the seed-1 reader with seed 0's threshold (how much a per-run threshold matters)
+        f0 = per_item(T, FIN["tau"])
+        out["final_s1_qasper_seed0_tau"] = {"tau": FIN["tau"], "f1": 100 * float(np.mean(f0)),
+                                            "abstain": float(np.mean([r["p_un"] >= FIN["tau"] for r in T]))}
         P = preds(S1, "obqa", "w3best@3")
         out["final_s1_obqa"] = 100 * float(np.mean([r["correct"] for r in P.values()]))
         out["final_s1_vs_B"] = {d: vs_final_s1(d, f if d == "qasper" else None, ids) for d in DS}
@@ -415,7 +422,7 @@ def seed_numbers():
 
 
 def vs_final_s1(d, f_qasper, ids_qasper):
-    """Seed-1 final system (same retriever, same tau) against standard RAG (B)."""
+    """Seed-1 final system (same retriever, its own dev tau) against standard RAG (B)."""
     S1 = "qlora_raft_2ds_s1"
     B = preds("base", d, "best@3")
     if d == "qasper":
