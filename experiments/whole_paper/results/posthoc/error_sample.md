@@ -1,4 +1,4 @@
-# 30 random failures (F1 < 0.5) of fix 3, seed 0, test; 201 failures of 500
+# 30 random failures (F1 < 0.5) of WPR, seed 0, test; 201 failures of 500
 
 ## 1. qasper-de580e43614ee38d2d9fc6263ff96e6ca2b54eb5  (paper 1911.01214, type extractive, F1 0.15, action B4, truncated False)
 Q: what domains are present in the corpus?

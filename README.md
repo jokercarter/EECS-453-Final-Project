@@ -41,45 +41,61 @@ B4's answer, or "Unanswerable"; the tuned-RAG system's outputs (seed 0) serve as
 Protocol: training on train only; every choice (retriever variant, prompt, abstention threshold, decision layer) made
 on dev and saved before the test run; each test setting run once per seed. Every number above is read from the result
 files in this repository (`slides_umich/figures/deck_data.json`,
-`experiments/whole_paper/results/final_numbers.json`), which section 1 below regenerates.
+`experiments/whole_paper/results/final_numbers.json`), which section 1 below regenerates. The numbers in the report's
+figures are in `figures/fig_data.json`.
 
-## Repository layout
+## Repository structure
 
 ```
-presentation/                 the recorded presentation (Git LFS)
-slides_umich/                 slides (.pptx, .pdf), speaker notes (storyline.md), deck builder (build_deck.py)
-  figures/                    deck_data.py: every slide number from the result files; make_figs.py: charts;
-                              make_eqs.py: equations (XeLaTeX)
-src/                          RQ1 + RQ2 (local GPU)
-  prepare_data.py             raw OpenBookQA / QASPER (/ MultiDoc2Dial) -> common JSONL; gold passage IDs
-  common.py, llm.py           paths, data loading, the 4-bit Qwen3-4B reader
-  retrieval.py                standard retrievers: BM25, bge-small, MiniLM, hybrids, cross-encoder reranking
-  retrieval_v2.py             better retriever: candidate pool -> cross-encoder + LLM judge -> fused top 3
-  retrieval_ft.py             fine-tunes the bi-encoders and the cross-encoder on mined hard negatives
-  build_sft.py, train_qlora.py   RAFT-style training data and the QLoRA reader
-  evaluate.py, abstain.py     test runs; the "Unanswerable" threshold chosen on dev
-  metrics.py, stats.py        accuracy, token F1 (official QASPER rule), Recall@k, paired bootstrap, McNemar
-  analyze_2ds.py, data_stats.py, classic_baselines.py   analyses read by the slides
-scripts/
-  download_data.py            raw datasets (pinned revisions) and models from the Hugging Face Hub
-  retrieval_v2.sh             better retriever, stage 1 (inference only; LLM steps on a vLLM server)
-  two_ds.sh                   main run: retriever fine-tuning, stage 2, dev choice, QLoRA reader, test runs
-  seed1_2ds.sh, report_2ds.sh second training seed; extra test runs
-  vllm_server.sh              vLLM server for Qwen3-4B (inside WSL)
-  choose_w3.py, summary_2ds.py, recall_test_sample.py   dev choice of the retriever; summaries
-experiments/whole_paper/      RQ3 (Kaggle, 2 x T4)
-  PLAN.md                     plan written before the runs: candidates and the dev selection rule
-  kaggle/                     training + inference package (gqa/), job runner, kernel builder, job lists
-  fuse.py                     decision layer: one ridge regression per action, 5-fold CV grouped by paper
-  analyze.py, summarize_test.py, final_numbers.py, bootstrap.py   scoring and statistics
-  evidence_analysis.py, single_ref.py, error_sample.py            post-hoc analyses
-  make_report_tables.py       report tables
-  results/                    every Kaggle prediction file (dev and test) and the analysis outputs
-results/                      result files of RQ1 + RQ2 (JSON); runs.jsonl = metrics of every evaluation run
-work/                         default data folder ($GQA_ROOT): ships the saved test rankings (index/) and
-                              per-question predictions (runs/) that the analyses read
-tests/                        unit tests for metrics and statistics (plain assert scripts)
+EECS-453-Final-Project/
+├── README.md
+├── requirements.txt                 pinned Python packages
+├── src/                             RQ1 + RQ2: retrievers, tuned reader, analyses
+│   ├── prepare_data.py              raw datasets -> common JSONL; gold passage IDs
+│   ├── common.py                    paths ($GQA_ROOT), data loading, fixed test sample
+│   ├── llm.py, vllm_client.py       4-bit Qwen3-4B reader; client for the vLLM server (LLM judge)
+│   ├── retrieval.py                 standard retrievers: BM25, bge-small, MiniLM, hybrids, reranking
+│   ├── retrieval_v2.py              better retriever: candidate pool -> cross-encoder + LLM judge -> RRF
+│   ├── retrieval_ft.py              hard negatives; fine-tunes the two encoders and the cross-encoder
+│   ├── build_sft.py                 training examples of the readers (retrieved or RAFT-style contexts)
+│   ├── train_qlora.py               QLoRA training of the reader
+│   ├── evaluate.py                  test runs of a reader with a given retriever
+│   ├── abstain.py                   p("Unanswerable") and the threshold chosen on val
+│   ├── metrics.py, stats.py         accuracy, token F1 (official QASPER rule), Recall@k; bootstrap, McNemar
+│   ├── data_stats.py                dataset statistics
+│   ├── analyze_2ds.py, analyze.py, classic_baselines.py, eval_hard.py   analyses and shared helpers
+│   ├── report_figures.py            Figures 1 and 6-11 and Table 3 of the report
+│   └── report_text_numbers.py       numbers that the report states only in its text
+├── scripts/
+│   ├── download_data.py             datasets and models from the Hugging Face Hub (pinned versions)
+│   ├── retrieval_v2.sh              better retriever, stage 1 (no training)
+│   ├── two_ds.sh                    main run: fine-tuned retriever (stage 2), QLoRA readers, test runs
+│   ├── seed1_2ds.sh, report_2ds.sh  second training seed; extra test runs
+│   ├── vllm_server.sh, retrieval_v3.sh   vLLM server for Qwen3-4B; earlier retriever run
+│   └── choose_w3.py, summary_2ds.py, recall_test_sample.py   choice of the retriever on val; summaries
+├── experiments/whole_paper/         RQ3: whole-paper reading (WPR)
+│   ├── PLAN.md                      plan written before the runs: candidates and selection rule
+│   ├── kaggle/
+│   │   ├── gqa/                     training and inference package (prompts, model, train, infer, metrics)
+│   │   ├── jobs/                    job lists of the two sessions
+│   │   └── make_kernel.py, run_jobs.py   kernel builder; job runner
+│   ├── fuse.py                      decision layer: one ridge regression per action
+│   ├── analyze.py, summarize_test.py, final_numbers.py, bootstrap.py   scoring and statistics
+│   ├── evidence_analysis.py, single_ref.py, error_sample.py            post-hoc analyses
+│   ├── make_report_tables.py        result tables (LaTeX)
+│   └── results/                     saved predictions (s1/, s2/), decision layers, test scores, post-hoc outputs
+├── results/                         result files of RQ1 + RQ2 (JSON)
+├── figures/fig_data.json            every number plotted in the report's figures
+├── work/                            default $GQA_ROOT
+│   ├── index/                       saved test rankings of the retrievers
+│   └── runs/                        saved per-question predictions of the readers
+├── tests/                           unit tests for metrics and statistics
+├── slides_umich/                    slides, speaker notes, and the scripts that build them
+└── presentation/                    recorded presentation (Git LFS)
 ```
+
+In file names and code, "dev" is the validation split ("val" in the report), `w3` is the final better retriever,
+`ea` is reader B2, and `tea` is reader B4.
 
 ## Reproducing the results
 
@@ -141,6 +157,22 @@ python final_numbers.py
 python evidence_analysis.py
 python single_ref.py
 python error_sample.py
+
+# the two decision-layer files behind the val score of WPR, and the post-hoc controls (two seeds of one reader)
+python fuse.py --new results/s1/ev_w_ea results/s1/ev_wh_tea --cur $CUR --no_cur --out results/fuse_dev_both_nocur.json
+python fuse.py --new results/s2/ev_w_ea_s1 results/s2/ev_wh_tea_s1 --cur $CUR --no_cur --out results/fuse_dev_s1_both_nocur.json
+python fuse.py --new results/s1/ev_w_ea results/s2/ev_w_ea_s1 --cur $CUR --no_cur --test \
+  --new_test results/s2/te_w_ea_s0 results/s2/te_w_ea_s1 --out results/posthoc/same_b2.json
+python fuse.py --new results/s1/ev_wh_tea results/s2/ev_wh_tea_s1 --cur $CUR --no_cur --test \
+  --new_test results/s2/te_wh_tea_s0 results/s2/te_wh_tea_s1 --out results/posthoc/same_b4.json
+for b in b2 b4; do
+  python bootstrap.py results/test/c4_seedmean.json:fused results/posthoc/same_$b.json:fused \
+    --out results/posthoc/boot_seedmean_c4_vs_same_$b.json
+done
+for b in B cur_mean_tau reader1_tau; do
+  python bootstrap.py results/posthoc/single_ref.json:fused results/posthoc/single_ref.json:$b \
+    --out results/posthoc/boot_singleref_fused_vs_$b.json
+done
 cd ../..
 
 # every number and chart on the slides
@@ -148,6 +180,11 @@ cd slides_umich/figures
 python deck_data.py ../.. deck_data.json
 python make_figs.py deck_data.json .
 cd ../..
+
+# every figure of the report with data, Table 3, and the numbers stated only in the text
+python experiments/whole_paper/make_report_tables.py
+python src/report_figures.py        # -> figures/fig_*.pdf, figures/fig_data.json; ends with a PASS/FAIL list
+python src/report_text_numbers.py   # -> results/report_text_numbers.json
 
 git status    # see the note below
 ```
@@ -158,8 +195,10 @@ grouped by paper) and applies it once to that seed's test predictions. Candidate
 the tuned-RAG system's outputs as features only) was selected on dev before any test score was read; it gives
 59.5 and 59.7 F1 (mean 59.6). Both seeds use the seed-0 tuned-RAG outputs (`$CUR`), as in the original runs.
 
-Checked on a clean copy of this repository: all files above are regenerated byte for byte. `src/analyze_2ds.py`
-also writes report tables and PDF figures to `report/` and `figures/`, which are not tracked.
+Checked on a clean copy of this repository: the RQ1 + RQ2 and RQ3 commands regenerate the result files in `results/` and
+`experiments/whole_paper/results/` byte for byte. The three report scripts at the end were added later and have not
+been rerun on a clean copy; `figures/fig_data.json` comes from the run that produced the report's figures. LaTeX tables
+and PDF figures are written to `report/` and `figures/` and are not tracked.
 
 Saved inputs that no script in this repository recreates: the dev choices of the standard and stage-1 retrievers
 (`results/best_retriever.json`, `best_retriever_v2.json`, made from the dev recall files by the rule in step B),

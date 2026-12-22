@@ -154,13 +154,13 @@ def tex_main():
         L.append(f"{'(' + lab + ') ' if lab else ''}{NAME[tag]} & {cname} & " + " & ".join(cells(tag, ctx)) + r" \\")
     L.append(r"\midrule")
     for tag in ["base", RET, RAFT]:
-        L.append(f"{NAME[tag]} & mine, $k{{=}}3$ & " + " & ".join(cells(tag, "w3best@3")) + r" \\")
+        L.append(f"{NAME[tag]} & better, $k{{=}}3$ & " + " & ".join(cells(tag, "w3best@3")) + r" \\")
     fo = 100 * np.mean(list(FINAL["obqa"].values()))
-    L.append(rf"\textbf{{Final system}}: QLoRA-RAFT + threshold & mine, $k{{=}}3$ & \textbf{{{fo:.1f}}} & "
+    L.append(rf"\textbf{{Tuned RAG}}: QLoRA-RAFT + threshold & better, $k{{=}}3$ & \textbf{{{fo:.1f}}} & "
              rf"\textbf{{{100*FIN['test']['f1']:.1f}}} & {100*FIN['test']['em']:.1f} \\")
     if FIN1:
         P1 = preds(RAFT + "_s1", "obqa", "w3best@3")
-        L.append(rf"\quad same, second training seed & mine, $k{{=}}3$ & {100*np.mean([r['correct'] for r in P1.values()]):.1f} & "
+        L.append(rf"\quad same, second training seed & better, $k{{=}}3$ & {100*np.mean([r['correct'] for r in P1.values()]):.1f} & "
                  rf"{100*FIN1['test']['f1']:.1f} & {100*FIN1['test']['em']:.1f} \\")
     L.append(r"\midrule")
     for tag in ["base", RET, RAFT]:

@@ -30,7 +30,7 @@ def para(paper, tag):
     return f"[{tag}] ({p.get('title', '')}) " + " ".join(w[:90]) + (" ..." if len(w) > 90 else "")
 
 
-out = [f"# {len(pick)} random failures (F1 < 0.5) of fix 3, seed 0, test; {len(fails)} failures of 500\n"]
+out = [f"# {len(pick)} random failures (F1 < 0.5) of WPR, seed 0, test; {len(fails)} failures of 500\n"]
 for k, r in enumerate(pick, 1):
     i = r["id"]
     ex = split[i]

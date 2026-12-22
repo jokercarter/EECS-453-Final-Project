@@ -1,9 +1,9 @@
 """LaTeX tables and the gains figure for the report, from saved result files only.
 
   report/tables/best.tex         main comparison: basic baselines vs. the best system per dataset
-  report/tables/wp_select.tex    fix 3 decision-layer candidates: dev CV (selection) and test (reported once)
-  report/tables/wp_ablation.tex  fix 3 parts and controls on QASPER test (appendix)
-  report/tables/wp_evidence.tex  evidence cited by fix 3 and its readers vs retriever recall (post hoc, evidence_analysis.py)
+  report/tables/wp_select.tex    WPR decision-layer candidates: dev CV (selection) and test (reported once)
+  report/tables/wp_ablation.tex  WPR parts and controls on QASPER test (appendix)
+  report/tables/wp_evidence.tex  evidence cited by WPR and its readers vs retriever recall (post hoc, evidence_analysis.py)
   figures/wp_gains.pdf           QASPER gain of the best system over standard RAG, by question subset
 
 Inputs: results/final_numbers.json (final_numbers.py), results/test/summary.json (summarize_test.py),
@@ -71,15 +71,15 @@ def best_table():
          f"[{sq['wp_mean']['lo']:.1f}, {sq['wp_mean']['hi']:.1f}]}} & \\\\",
          f"\\quad seed 0 / seed 1 & {ob['s0']['mean']:.1f} / {ob['s1']['mean']:.1f} & & {sq['wp_s0']['mean']:.1f} / "
          f"{sq['wp_s1']['mean']:.1f} & \\\\",
-         r"\quad which system & \multicolumn{2}{l}{fixes 1 + 2: upgraded retriever + QLoRA reader} & "
-         r"\multicolumn{2}{l}{fix 3: whole paper + decision layer} \\", r"\bottomrule", r"\end{tabular}"]
+         r"\quad which system & \multicolumn{2}{l}{Tuned RAG: better retriever + tuned reader} & "
+         r"\multicolumn{2}{l}{WPR: whole-paper readers + decision layer} \\", r"\bottomrule", r"\end{tabular}"]
     open(os.path.join(TAB, "best.tex"), "w", encoding="utf-8").write("\n".join(L))
 
 
 def select_table():
     C = SUM["candidates"]
-    name = {"1": "Unanswerable / B2 / retrieval system", "2": "Unanswerable / B4 / retrieval system",
-            "3": "Unanswerable / B2 / B4 / retrieval system", "4": "Unanswerable / B2 / B4 (retrieval system as features)"}
+    name = {"1": "Unanswerable / B2 / Tuned RAG", "2": "Unanswerable / B4 / Tuned RAG",
+            "3": "Unanswerable / B2 / B4 / Tuned RAG", "4": "Unanswerable / B2 / B4 (Tuned RAG as features)"}
     L = [r"\begin{tabular}{lcccccc}", r"\toprule",
          r" & \multicolumn{3}{c}{dev, 5-fold CV F1 (selection)} & \multicolumn{3}{c}{test F1 (run once)} \\",
          r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}",
@@ -101,15 +101,15 @@ def ablation_table():
     rows = [("Basic baselines", None),
             ("(A) Base, no passages", ("A", None, "wp_mean - A")),
             ("(B) Standard RAG", ("B", None, "wp_mean - B")),
-            ("Retrieval system (fixes 1 + 2), RAFT reader + upgraded retriever + $\\tau$", ("rag_mean", ("rag_s0", "rag_s1"), "wp_mean - rag_mean")),
-            ("\\quad same reader given gold passages (ceiling of that design)", ("gold", None, "wp_mean - gold")),
-            ("Router over the retrieval system's two seeds (negative control)", ("control_router", None, "wp_mean - control_router")),
-            ("Parts of fix 3", None),
-            ("Reader B2 alone, dev-chosen threshold on $p_{\\mathrm{abs}}$", ("b2_mean", ("b2_s0", "b2_s1"), "wp_mean - b2_mean")),
-            ("Reader B4 alone, dev-chosen threshold on $p_{\\mathrm{abs}}$", ("b4_mean", ("b4_s0", "b4_s1"), "wp_mean - b4_mean")),
-            ("\\textbf{Fix 3}: B2 + B4 + decision layer (best system)", ("wp_mean", ("wp_s0", "wp_s1"), None))]
+            ("Tuned RAG: better retriever + tuned reader + $\\tau$", ("rag_mean", ("rag_s0", "rag_s1"), "wp_mean - rag_mean")),
+            ("\\quad seed-0 reader given gold passages, greedy (ceiling of that design)", ("gold", None, "wp_mean - gold")),
+            ("Router over Tuned RAG's two seeds (negative control)", ("control_router", None, "wp_mean - control_router")),
+            ("Parts of WPR", None),
+            ("B2 reader alone, dev-chosen threshold on $p_{\\mathrm{abs}}$", ("b2_mean", ("b2_s0", "b2_s1"), "wp_mean - b2_mean")),
+            ("B4 reader alone, dev-chosen threshold on $p_{\\mathrm{abs}}$", ("b4_mean", ("b4_s0", "b4_s1"), "wp_mean - b4_mean")),
+            ("\\textbf{WPR}: B2 + B4 + decision layer (best system)", ("wp_mean", ("wp_s0", "wp_s1"), None))]
     L = [r"\begin{tabular}{lccl}", r"\toprule", r"QASPER test (500 questions, 293 papers) & F1 [95\% CI] & seeds 0 / 1 & "
-         r"fix 3 $-$ row \\", r"\midrule"]
+         r"WPR $-$ row \\", r"\midrule"]
     for lab, spec in rows:
         if spec is None:
             L.append(f"\\multicolumn{{4}}{{l}}{{\\emph{{{lab}}}}} \\\\")
@@ -137,22 +137,22 @@ def evidence_table():
     L = [r"\begin{tabular}{lccccc}", r"\toprule",
          r"QASPER test, mean of 2 seeds & F1 & abstains & paragraphs & cites a gold & evidence \\",
          r" & & (\%) & cited & paragraph (\%) & F1 \\", r"\midrule"]
-    for nm, lab in (("B2", "Reader B2 alone, dev threshold"), ("B4", "Reader B4 alone, dev threshold")):
+    for nm, lab in (("B2", "B2 reader alone, dev threshold"), ("B4", "B4 reader alone, dev threshold")):
         a = sa[nm]
         L.append(f"{lab} & {a['f1']:.1f} & {100 * a['abstain']:.1f} & {a['n_cited']:.2f} & {a['hit']:.1f} & "
                  f"{a['ev_f1']:.1f} \\\\")
-    L.append(f"\\textbf{{Fix 3}} (best system) & \\textbf{{{FN['systems']['wp_mean']['mean']:.1f}}} & {abst:.1f} & "
+    L.append(f"\\textbf{{WPR}} (best system) & \\textbf{{{FN['systems']['wp_mean']['mean']:.1f}}} & {abst:.1f} & "
              f"{sm['n_cited_mean']:.2f} & \\textbf{{{sm['hit']:.1f}}} & {sm['ev_f1']:.1f} \\\\")
     L.append(r"\midrule")
-    L.append(r"\multicolumn{6}{l}{\emph{Retrievers on fix 3's answered questions, top $n$ with $n$ = paragraphs fix 3 "
+    L.append(r"\multicolumn{6}{l}{\emph{Retrievers on WPR's answered questions, top $n$ with $n$ = paragraphs WPR "
              r"cites (top 3 in brackets)}} \\")
-    for nm, lab in (("standard", "Standard retriever"), ("upgraded", "Upgraded retriever (fix 1)")):
+    for nm, lab in (("standard", "Standard retriever"), ("upgraded", "Better retriever")):
         r = sr[nm]
         dd = [x[f"reader_minus_{nm}_same_budget"] for x in d]
         L.append(f"{lab} & & & & {r['R@n_cited']:.1f} ({r['R@3']:.1f}) & \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     open(os.path.join(TAB, "wp_evidence.tex"), "w", encoding="utf-8").write("\n".join(L))
-    print("fix 3 cites gold minus retriever at same budget, per seed:",
+    print("WPR cites gold minus retriever at same budget, per seed:",
           {nm: [(round(x[f"reader_minus_{nm}_same_budget"]["diff"], 1), round(x[f"reader_minus_{nm}_same_budget"]["lo"], 1),
                  round(x[f"reader_minus_{nm}_same_budget"]["hi"], 1), x[f"reader_minus_{nm}_same_budget"]["p"]) for x in d]
            for nm in ("standard", "upgraded")})
@@ -198,7 +198,7 @@ def gains_fig():
     a1.set_xlim(15, 95)
     a1.set_xlabel("QASPER test F1 (%), 95% CI")
     a1.plot([], [], "o", color="#8C97A8", ms=3.6, label="(B) standard RAG")
-    a1.plot([], [], "s", color="#00274C", ms=3.6, label="best system (fix 3)")
+    a1.plot([], [], "s", color="#00274C", ms=3.6, label="best QASPER system (WPR)")
     a1.legend(loc="lower left", bbox_to_anchor=(0.0, 0.99), ncol=2, fontsize=7.5, frameon=False, handletextpad=0.3,
               borderaxespad=0.0)
     a2.axvline(0, color="#8C97A8", lw=0.8)

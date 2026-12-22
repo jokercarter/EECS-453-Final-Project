@@ -5,9 +5,10 @@ __pycache__/
 # rankings and predictions already committed there stay tracked
 work/*
 *.safetensors
-# outputs of the old report scripts (src/analyze_2ds.py, make_report_tables.py)
+# LaTeX tables and PDF figures written by the analysis scripts; the plotted numbers are tracked
 /report/
-/figures/
+/figures/*
+!/figures/fig_data.json
 # vector copies of the slide figures (the deck uses the PNGs)
 slides_umich/figures/*.pdf
 slides_umich/template/
