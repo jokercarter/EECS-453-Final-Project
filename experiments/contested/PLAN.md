@@ -138,7 +138,7 @@ Entered 2026-12-24, 23:56 UTC. No result of any run in this plan had been seen. 
 5. Limit added: NQ annotators could also mark a question unanswerable when its answer is spread over several paragraphs
    (2010.11915, section 2), so an NQ "unanswerable" vote does not always mean that the document lacks the answer.
 
-Entered 2026-12-24, 23:59 UTC, from points raised while the draft was being written. Still no result of these runs seen.
+Entered 2026-12-24, 23:58 UTC, from points raised while the draft was being written. Still no result of these runs seen.
 
 6. **H2 alone cannot show that a model represents ambiguity.** If every question were simply answerable or not, and
    annotators erred at random, a model that only tracks the true state would also give ordered group means and a positive
