@@ -1,0 +1,65 @@
+\section{Experimental setup}
+\label{sec:setup}
+
+\subsection{Data}
+
+\paragraph{QASPER.} The development split (\nDevQ{} questions) is used for thresholds and for the deletion
+experiment. The confirmatory evaluation uses the \nNewQ{} test questions on which no model had been run in this project when
+the plan was fixed, and each system is run on them once. The other \nUsedQ{} test questions were used in earlier work and shaped the hypotheses, so
+results on them are labelled exploratory. The reserved questions are new but most of their papers are not:
+\nNewInUsedPapers{} of the \nNewQ{} concern a paper that also has a question among the \nUsedQ{} used ones. No reader was
+tuned on a test paper.
+
+\paragraph{Natural Questions.} The second confirmatory dataset is drawn from the development split of Natural Questions
+\citep{kwiatkowski2019natural}, which has five annotations per question. Its standard long-answer
+evaluation expects an answer when at least two of the five annotators gave one. We keep the individual votes and count an
+annotator as saying ``unanswerable'' if they marked no long answer, no short answer and no yes/no answer. We sample
+1{,}000 questions uniformly with a fixed seed from those whose whole document fits the prompt limit for the tokenizer of
+every model in the panel. A further 200 questions are set aside for debugging. A dataset enters the analyses of
+\hyp{1} and \hyp{2} only if its sample has at least three annotators per question and at least 100 contested questions,
+judged from the labels before any model is run. If Natural Questions had failed this rule, the English part of TyDi~QA would have
+replaced it.
+\pending{outcome of the entry rule; annotators per question; counts by agreement; share of questions excluded for length;
+dataset licence}
+
+\paragraph{PrivacyQA.} The PrivacyQA test set \citep{ravichander2019question} has 400 questions about eight privacy policies,
+answered by experts with legal training. We report it as a supplement without confirmatory status for two reasons. Its authors filtered out
+answers to questions on which a minority of experts abstained, so only one side of the disagreement is
+visible. Eight documents are also too few for resampling by document. \pending{counts by agreement, from the data files}
+
+\subsection{Systems}
+
+Every system reads the whole document as numbered paragraphs, up to 12{,}000 tokens, in 4-bit NF4 quantization
+\citep{dettmers2023qlora}. Longer documents lose paragraphs from the end of the body, and figure and table captions are
+kept. On the QASPER development split this affects \nDevTrunc{} of \nDevQ{} questions (\pctDevTrunc\%). Decoding is greedy.
+
+\paragraph{Zero-shot panel.} Six open instruction-tuned models receive the same prompt: Qwen3 with 1.7B, 4B and 8B parameters
+\citep{qwen2025qwen3}, Phi-4-mini-instruct \citep{microsoft2025phi4mini}, SmolLM3-3B \citep{bakouch2025smollm3} and
+Granite-3.3-8B-instruct \citep{ibm2025granite33}. The prompt asks for the numbers of the supporting paragraphs and then a short
+answer, or for ``Unanswerable'' if the document does not answer the question (Appendix~\ref{app:prompt}). Reasoning modes
+are switched off through the chat template. A model that does not fit on the available GPU, or that follows the output format on fewer than 90\% of the
+200 debugging questions, is removed or replaced before it sees evaluation data.
+\pending{final panel, format-following rates, model revisions, any replacement}
+
+\paragraph{Tuned readers.} We also use readers based on Qwen3-4B with LoRA adapters \citep{hu2022lora}, trained in earlier work
+on 1{,}200 QASPER training questions with two random seeds. The \emph{citing reader} is trained to output paragraph numbers and then the
+answer. The \emph{hinted reader}, used on QASPER only, also receives the top paragraphs of a retriever as a hint and names
+the type of answer first. The training target is the first annotator's answer, so the readers never saw a distribution of votes. Of the
+\nTrainQ{} questions in the training split, from which the 1{,}200 were sampled, only \nTrainMulti{} have more than one annotator
+and \nTrainCon{} are contested. On Natural Questions the citing reader is out of domain.
+
+\subsection{Abstention measures}
+
+A system \emph{abstains} on a question if its greedy answer is ``Unanswerable''. Its \emph{probability of abstaining},
+$\pun$, is the probability that the model assigns to the complete abstaining output, ``Evidence: none / Answer:
+Unanswerable'', given the prompt. For readers with a threshold, the system abstains when $\pun\ge\tau$ and otherwise gives
+the answer obtained by decoding with ``none'' excluded as the first evidence token. The thresholds maximize answer F1 on the development split and
+were fixed before the confirmatory runs: $\tau=.30$ and $.38$ for the two seeds of the citing reader, and $.40$ and $.34$
+for the hinted reader.
+
+$\pun$ is the probability of one particular string. A zero-shot model may spread its belief that a question is unanswerable over
+other wordings, so we compare $\pun$ between groups of questions within a system and do not compare its level
+between systems.
+
+Answer quality is token-level F1 with the maximum over annotators, as in QASPER, where an abstention matches a reference if
+that annotator said ``unanswerable''.

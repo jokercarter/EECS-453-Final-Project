@@ -1,0 +1,19 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+\item \textbf{Scope.} We use two confirmatory datasets, both in English, and small models in 4-bit precision. Larger or unquantized models may behave differently.
+\item \textbf{Few votes per question.} Most QASPER questions have two annotators, so $u$ is a coarse estimate of how people would vote. Some
+unanimous questions would become contested with more annotators.
+\item \textbf{Sources of disagreement.} Disagreement mixes real ambiguity with annotators' mistakes. As
+Section~\ref{sec:hypotheses} explains, the group comparison cannot separate the two, and sorting questions by hand separates them only in part.
+\item \textbf{Meaning of a Natural Questions vote.} Annotators could also mark a question unanswerable when the answer is spread over more than one
+paragraph \citep{asai2021challenges}, so such a vote does not always mean that the document lacks the answer.
+\item \textbf{The abstention probability is a string probability.} $\pun$ depends on the exact abstaining output and on the prompt. We test one prompt.
+\item \textbf{Reuse of papers.} Most of the reserved QASPER questions concern papers that also appear among the used test questions. The reserved questions
+themselves had not been run, but they are not from unseen documents.
+\item \textbf{Pretraining data.} QASPER and Natural Questions predate the models and may be in their training data.
+\item \textbf{Document length.} Natural Questions items are restricted to documents that fit the prompt limit, so results apply to shorter pages.
+\item \textbf{Deletion.} Removing a paragraph can also break the flow of a document. The matched control accounts for this only as far as length and kind of paragraph
+capture it. A change in the answer shows dependence on the input and says nothing about the reasoning inside the model.
+\end{itemize}

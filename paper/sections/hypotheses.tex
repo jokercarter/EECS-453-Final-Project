@@ -1,0 +1,61 @@
+\section{Hypotheses and analysis plan}
+\label{sec:hypotheses}
+
+The plan, with hypotheses, primary systems, thresholds, analysis code and falsification criteria, was committed to the
+project repository on 24 December 2026 (commit \texttt{0cfe026}), before any run that tests \hyp{1} to \hyp{4} had started and before any result of the planned runs had been seen. Training of two
+secondary control readers was already under way. The plan was informed by the exploratory results in Section~\ref{sec:results} and was not filed with an external registry.
+Later changes are listed in Appendix~\ref{app:deviations}.
+
+All intervals are 95\% percentile bootstrap intervals from 10{,}000 resamples of documents, because questions about the same document are
+not independent. Comparisons between systems use the same resamples. For tuned readers, the two seeds are averaged
+question by question before resampling. We make no correction for multiple comparisons. Each hypothesis has one
+stated criterion, and other analyses are marked as secondary.
+
+\paragraph{\hyp{1}: label rules change system comparisons.}
+We compute the F1 of abstention, with ``unanswerable'' as the positive class, under three rules (any, majority with ties counted as answerable, all).
+A pair of systems counts as \emph{changed} if the sign or the significance of its difference is not the same under all
+three. Any change of labels alters some comparisons, so the reference is the share of changed pairs when the same number of label
+changes is made to randomly chosen unanimous questions (50 draws, with 1{,}000 resamples each). \hyp{1} is supported on a dataset if the
+observed share exceeds the 97.5th percentile of the reference and falsified otherwise.
+
+\paragraph{\hyp{2} (main): the probability of abstaining follows disagreement.}
+Primary systems are the citing reader on QASPER and zero-shot Qwen3-4B on Natural Questions. \hyp{2} is supported if, on both
+datasets, mean $\pun$ is higher for contested than for uncontested answerable questions and higher for unanimously unanswerable than
+for contested ones, with both intervals above zero, and if on Natural Questions the Spearman correlation between $\pun$
+and $u$ \emph{within} contested questions also has an interval above zero. If any part fails, \hyp{2} is falsified as stated and we
+report which part failed. For the other systems we report how many show the same pattern.
+
+\paragraph{What support for \hyp{2} would and would not mean.}
+The ordering of the three groups does not by itself show that a model represents ambiguity. Suppose that every question were
+truly answerable or not ($a\in\{0,1\}$, with $a=1$ for unanswerable), that annotators erred at random, and that $\pun$ depended
+only on $a$, with means $\mu_1>\mu_0$. With $\pi_g=\Pr(a=1\mid g)$ for agreement group $g$,
+\begin{equation}
+\mathbb{E}[\pun\mid g]=\mu_0+\pi_g(\mu_1-\mu_0).
+\end{equation}
+If annotators are better than chance, $\pi_g$ increases with $u$, so the three groups would be ordered as \hyp{2} predicts and
+$\pun$ would correlate with $u$ within the contested group. Support for \hyp{2} therefore means that $\pun$ carries
+information about how people vote, including on questions where they split. It does not tell apart a model that is uncertain about
+the same questions as people from one that detects a hidden binary fact that annotators sometimes miss. In either case the
+three-way split contains information that a single label removes. We return to this distinction with the hand-sorted
+questions described below.
+
+\paragraph{\hyp{3}: contested questions supply much of the gain from abstaining.}
+The gain is the answer F1 of the citing reader with its fixed threshold minus the F1 of the same reader when it always answers, on
+QASPER. \hyp{3} is supported if contested questions contribute at least 25\% of the gain and the lower bound of their share
+is above their share of all questions. Part of this follows from the metric. With the maximum over annotators, abstaining on a contested question always earns
+full credit, so it can never lower the score there, whereas on an uncontested answerable question it
+earns none. The size of the contribution is therefore the finding, and its sign is not. The share can exceed 100\% because abstaining
+on uncontested answerable questions lowers the gain.
+
+\paragraph{\hyp{4}: answers depend on cited paragraphs.}
+On the QASPER development split we delete the paragraphs that the citing reader cited and ask again. As a control we delete the same number of paragraphs that are
+neither cited nor annotated as evidence, of the same kind (body text or caption) and the closest length. The remaining paragraphs keep their
+numbers. The change in the answer is $100\,(1-\mathrm{F1})$ between the answers before and after deletion, and $D$ is the change after deleting cited paragraphs minus the
+change after deleting controls. Abstentions and truncated documents are excluded. \hyp{4} is supported if $D$ is at least 10 points with an interval above zero.
+
+\paragraph{Secondary analyses.}
+Two controls are trained on the same 1{,}200 questions with the same recipe: one reads retrieved passages, and one reads the whole
+paper but does not cite. They show whether training to cite changes answer F1 or $\pun$. The retrieval control exists in two versions, one in which every training question comes with passages, which is the
+main comparison, and one in which half of them come without; both are reported. We also sort up to 100
+contested questions by the apparent reason for disagreement: evidence that an annotator missed, a partial answer, an unclear question, or other.
+\pending{who or what sorted them; if a language model, say so here}

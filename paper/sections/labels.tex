@@ -1,0 +1,65 @@
+\section{Disagreement about answerability in QASPER}
+\label{sec:labels}
+
+This section uses labels only and no model output. Every count is computed from the official v0.3 release.
+
+\paragraph{Definitions.}
+Let a question have $m$ annotators, $k$ of whom said that the document does not answer it, and let $u=k/m$. The question is
+\emph{contested} if $0<u<1$, \emph{uncontested answerable} if $u=0$, and \emph{unanimously unanswerable} if $u=1$. These
+terms apply only to questions with $m\ge 2$. A single annotator cannot disagree, so questions with $m=1$ are left out of all analyses
+of disagreement.
+
+\paragraph{Amount of disagreement.}
+Table~\ref{tab:labels} shows both splits. The test split has more annotators per question than the development split, but
+in both, contested questions outnumber unanimously unanswerable ones by more than two to one. Raw agreement between
+two annotators of the same question is about 90\%, the figure that \citet{dasigi2021qasper} report. Since roughly nine votes in ten
+are ``answerable'', two annotators who voted independently at that rate would already agree most of the time.
+Krippendorff's $\alpha$ for nominal data, which corrects for this, is \alphaDev{} on the development split and
+\alphaTest{} on the test split (Appendix~\ref{app:alpha}).
+
+\begin{table}[t]
+\centering
+\caption{QASPER questions by annotator agreement on answerability. The test split is divided into the 500 questions used
+in our earlier work, which are exploratory here, and the 951 reserved for the confirmatory evaluation.}
+\label{tab:labels}
+\begin{tabular}{lrrrr}
+\toprule
+ & Dev & Test & Test, used & Test, reserved \\
+\midrule
+Questions & \nDevQ & \nTestQ & \nUsedQ & \nNewQ \\
+Papers & \nDevPapers & \nTestPapers & \nUsedPapers & \nNewPapers \\
+Questions with $\ge 2$ annotators & \nDevMulti & \nTestMulti & \nUsedMulti & \nNewMulti \\
+\quad uncontested answerable ($u=0$) & \nDevNone & \nTestNone & \nUsedNone & \nNewNone \\
+\quad contested ($0<u<1$) & \nDevCon & \nTestCon & \nUsedCon & \nNewCon \\
+\quad unanimously unanswerable ($u=1$) & \nDevAll & \nTestAll & \nUsedAll & \nNewAll \\
+Contested with $\ge 3$ annotators & \nDevConThree & \nTestConThree & \nUsedConThree & \nNewConThree \\
+Pairwise agreement (\%) & \agreeDev & \agreeTest & \agreeUsed & \agreeNew \\
+Krippendorff's $\alpha$ & \alphaDev & \alphaTest & \alphaUsed & \alphaNew \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Effect of the label rule.}
+Table~\ref{tab:rules} applies five rules to the same votes. The number of test questions labelled unanswerable differs by a factor of
+\ruleRatioTest{} between the most and the least inclusive rule. Majority voting is not a neutral midpoint here. Most
+questions have two annotators, so most contested questions are ties, and the outcome depends on how ties are broken.
+A rule that drops contested questions avoids the choice, but it also removes the questions on which the correct
+behaviour is least clear.
+
+\begin{table}[t]
+\centering
+\caption{QASPER test questions labelled unanswerable under five rules, applied to all \nTestQ{} questions including those with one
+annotator.}
+\label{tab:rules}
+\begin{tabularx}{\linewidth}{Xrrr}
+\toprule
+Rule: a question is unanswerable if \ldots & Questions kept & Unanswerable & Share (\%) \\
+\midrule
+any annotator says so & \rTestAnyKept & \rTestAny & \rTestAnyPct \\
+more than half say so (ties: answerable) & \rTestMajKept & \rTestMaj & \rTestMajPct \\
+all say so; one dissent allowed if $m>3$ \citep{buchmann2024attribute} & \rTestLabKept & \rTestLab & \rTestLabPct \\
+all say so & \rTestUnanKept & \rTestUnan & \rTestUnanPct \\
+all say so; contested questions dropped (AbstentionBench code) & \rTestFiltKept & \rTestFilt & \rTestFiltPct \\
+\bottomrule
+\end{tabularx}
+\end{table}

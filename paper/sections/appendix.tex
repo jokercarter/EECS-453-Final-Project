@@ -1,0 +1,48 @@
+\section{Agreement statistics}
+\label{app:alpha}
+For question $i$ with $m_i\ge2$ votes, $k_i$ of them ``unanswerable'', let $N=\sum_i m_i$ and $K=\sum_i k_i$. Observed disagreement is
+$D_o=\frac{1}{N}\sum_i \frac{2k_i(m_i-k_i)}{m_i-1}$ and expected disagreement is $D_e=\frac{2K(N-K)}{N(N-1)}$. Table~\ref{tab:labels} reports pairwise agreement as $1-D_o$, and
+$\alpha=1-D_o/D_e$.
+
+\section{Prompt}
+\label{app:prompt}
+The system message is ``You are a careful assistant that answers questions accurately and concisely.'' The user message for QASPER is shown below. For the other datasets
+the template's own words ``Paper'' and ``the paper'' become ``Document'' and ``the document''.
+
+\begin{small}
+\begin{verbatim}
+Paper: <title>
+Full text, one numbered paragraph per line:
+[P1] (<section>) <text>
+[P2] ...
+
+Question: <question>
+Answer briefly (a short phrase, a list, or one sentence). Answer "Yes" or
+"No" for yes/no questions. If the paper does not answer the question,
+reply "Unanswerable".
+First give the numbers of the paragraphs that support your answer, then
+the answer, in exactly this format:
+Evidence: P<number>, P<number> (or: Evidence: none)
+Answer: <answer>
+\end{verbatim}
+\end{small}
+
+\section{Training of the tuned readers}
+\label{app:training}
+The base model is Qwen3-4B in 4-bit NF4 with double quantization. LoRA adapters have rank 16, scale 32 and dropout 0.05 on all attention and feed-forward projections. Training uses
+AdamW with learning rate $2\times10^{-4}$, 5\% warm-up and cosine decay, no weight decay, gradient clipping at 1.0, an effective batch of 16, and one epoch over 1{,}200 questions
+(75 steps). The loss is the mean cross-entropy over target tokens, and targets are cut at 128 tokens.
+Seeds 0 and 1 change both the sample of training questions and their order. Training and the exploratory inference ran on NVIDIA T4 GPUs. \pending{hardware of the confirmatory runs}
+
+\section{Deviations from the plan}
+\label{app:deviations}
+The first four entries were recorded on 24 December 2026 (commit \texttt{fcef7a5}), before any result of the planned runs had been seen. The hypotheses and their criteria are unchanged.
+\begin{enumerate}
+\item The first version of the plan said that no listed run had started. Training of the readers for the secondary controls was in fact already running when the plan was committed. No run
+for \hyp{1} to \hyp{4} had started.
+\item The readers trained without citations are also run on the 500 used test questions. Those results are exploratory and are not pooled with the reserved questions.
+\item The retrieval control was extended from one training recipe to two. The recipe in which every training question comes with passages is the main comparison, because the whole-paper readers
+always see text in training.
+\item The literature search was extended after the plan was fixed, and the novelty claim was narrowed accordingly. The limitation about Natural Questions votes was added.
+\end{enumerate}
+\pending{any later deviations}

@@ -1,0 +1,71 @@
+\section{Related work}
+
+\paragraph{Unanswerable questions and abstention.}
+SQuAD~2.0 added unanswerable questions written adversarially by crowdworkers \citep{rajpurkar2018know}. In
+information-seeking datasets such as QASPER, Natural Questions \citep{kwiatkowski2019natural} and TyDi~QA
+\citep{clark2020tydi} the asker does not know the answer, and some questions turn out to have none in the
+given document. \citet{asai2021challenges} examine questions that annotators of Natural Questions and TyDi~QA unanimously
+left unanswered, and find that in some of them the annotators had missed an answer (8\% of 450 Natural Questions
+examples). They also compare models that predict answerability with the agreement between annotators, using one aggregated label per
+question as the target. We look at the complementary case, in which annotators of the same question differ, and relate
+abstention to their individual votes.
+
+\citet{wen2025know} survey abstention in language models. Work on selective prediction lets a model decline when it is
+likely to be wrong \citep{geifman2017selective,kamath2020selective}, and models can to some extent estimate whether they
+know an answer \citep{kadavath2022language}. \citet{wagner2026two} separates this from declining a question that
+should not be answered at all. We study a case of the second kind, where the document is given and the
+question is whether it contains an answer. The hidden states of language models carry information about answerability in this
+setting \citep{slobodkin2023curious}. \citet{joren2025sufficient} find that large models often answer incorrectly when
+the context is insufficient, with behaviour that varies by model and data, and \citet{wen2024characterizing} perturb the
+context of science questions, including QASPER, to study when models abstain. \citet{kalai2025why} argue that
+right-or-wrong grading rewards guessing over abstaining.
+
+\paragraph{How labels shape abstention scores.}
+Three studies handle QASPER's conflicting votes explicitly, each in its own way. With up to three annotations,
+\citet{buchmann2024attribute} label a question unanswerable only if every annotator does, and with more they allow one
+dissenting vote. AbstentionBench gives each question of its 20 datasets one binary label, and its released code drops QASPER
+questions without a unanimous one \citep{kirichenko2025abstentionbench}. \citet{hilgert2024evaluating} remove
+clearly conflicting questions from training. \citet{xu2026evidencebypass} study the same base model family and dataset as we do. They train
+readers by distillation and measure answers and abstention after deleting or altering evidence; they do not report how
+conflicting votes are resolved. \citet{chen2026witness} train abstention on pairs with evidence removed and use QASPER
+as one of several out-of-domain tests. Closest in spirit is \citet{kochergin2026better}, who show for conversational
+retrieval-augmented generation that answerability labels derived from incomplete relevance judgments distort abstention
+scores. Their label errors come from missing judgments, whereas we study differences between complete human judgments. Within the
+scope of our search we found no paper that groups document questions by how far annotators disagree on answerability and then
+analyses abstention probabilities or scores. The search was limited and cannot show that none exists.
+
+\paragraph{Disagreement among annotators.}
+Disagreement in language annotation is often more than noise. \citet{pavlick2019inherent} find that disagreements in natural
+language inference persist as more ratings are collected and that the output distribution of a BERT model does not
+capture them. \citet{nie2020chaosnli} reach a similar conclusion for later models with 100 labels per item.
+\citet{plank2022problem} argues that such variation affects data, modelling and evaluation alike, and
+\citet{uma2021learning} survey ways to learn from it. \citet{baan2022stop} show that measuring calibration against the
+majority vote is theoretically problematic when humans disagree. In question answering, \citet{min2020ambigqa} report that over half
+of the questions in NQ-Open are ambiguous, \citet{cole2023selectively} study when to abstain on ambiguous questions
+without a document, and \citet{boydgraber2020trivia} discuss how ambiguity and answer matching affect QA scores.
+
+Other studies compare model uncertainty with human disagreement directly. \citet{lan2024mind} group visual questions by the
+level of human uncertainty and compare model and human answer distributions, and \citet{khurana2024crowd} decide when a classifier should abstain by
+comparing its output with an estimate of the crowd's label distribution. \citet{singh2026does} find weak to moderate
+correlations on two image classification benchmarks, \citet{ni2025reasoning} test whether reasoning helps
+language models predict annotator disagreement, and \citet{lu2026aligning} train models to express uncertainty that reflects
+disagreement in subjectivity tasks. In fact checking, \citet{glockner2024ambifc} keep every annotator's judgment of
+whether a passage supports, refutes or is neutral towards a claim, and train models to predict the distribution of these
+judgments. Their neutral label is close to our ``unanswerable'', but the task has no option to abstain and no score for it. We ask the
+corresponding question for answerability, where the uncertainty is attached to an action that benchmarks score.
+
+\paragraph{Whether label choices change system rankings.}
+In information retrieval, \citet{voorhees2000variations} found that system rankings produced with different assessors'
+relevance judgments are very highly correlated. This is a reason to expect that rankings by abstention score may also
+survive a change of label rule, and our first hypothesis tests the opposite claim. Which questions are kept can matter too: in an audit of
+a regulatory QA benchmark, removing items with defective evidence changed the nominal significance of 14 of 55 pairwise model comparisons
+\citep{hu2026evidence}.
+
+\paragraph{Citations and dependence on evidence.}
+Benchmarks for generation with citations ask whether the cited text supports the answer
+\citep{gao2023enabling,buchmann2024attribute}. Whether the answer \emph{depends} on the cited text is a separate
+question, often tested by intervention. \citet{deyoung2020eraser} remove a model's rationale and measure the change
+in its prediction. Recent variants alter the retrieved passages \citep{abbas2026cited}, black out cited video regions and
+compare with regions of equal size \citep{gajjar2026does}, swap the legal authority named in a case
+\citep{sadhu2026cited}, or remove a supplied piece of information \citep{zhou2026did}. Our fourth hypothesis applies this established idea to
+paragraph citations in long documents, with matched control deletions, and is a supporting analysis.

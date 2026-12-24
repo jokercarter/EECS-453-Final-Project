@@ -1,0 +1,50 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Exploratory results that shaped the plan}
+
+These results were known when the plan was written and are not evidence for the hypotheses. They come from predictions saved in earlier work.
+
+On the \nUsedQ{} used test questions, mean $\pun$ of the citing reader is \pilCiteNone{} for uncontested answerable, \pilCiteCon{} for
+contested and \pilCiteAll{} for unanimously unanswerable questions (Table~\ref{tab:pilot}). On the same questions,
+applying the fixed thresholds raises answer F1 by \pilGain{} points \pilGainCI{} over always answering. Contested questions are
+\pilPrev\% of all questions and supply \pilShare\% \pilShareCI{} of this gain.
+
+For \hyp{1} the early evidence was negative. Among \pilSystems{} readers scored on the development split, \pilPairs\% of the \pilPairsN{} pairs change with the label rule, but random label changes of the
+same size alter \pilPairsRef\% \pilPairsRefCI, and in no pair does a significant difference change sign. \hyp{4} had not been
+tested in any form.
+
+\begin{table}[t]
+\centering
+\caption{Exploratory: mean $\pun$ by annotator agreement on the \nUsedMulti{} used QASPER test questions with at least two annotators, averaged over two seeds.
+Brackets are 95\% bootstrap intervals over papers for the difference between neighbouring groups.}
+\label{tab:pilot}
+\begin{tabular}{lccccc}
+\toprule
+ & $u=0$ & contested & $u=1$ & contested $-$ ($u=0$) & ($u=1$) $-$ contested \\
+\midrule
+Questions & \nUsedNone & \nUsedCon & \nUsedAll & & \\
+Citing reader & \pilCiteNone & \pilCiteCon & \pilCiteAll & \pilCiteDiffA{} \pilCiteCIA & \pilCiteDiffB{} \pilCiteCIB \\
+Hinted reader & \pilHintNone & \pilHintCon & \pilHintAll & \pilHintDiffA{} \pilHintCIA & \pilHintDiffB{} \pilHintCIB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Label rules and system comparisons (\hyp{1})}
+\pending{changed pairs against the random reference on Natural Questions and QASPER-951; significant sign reversals; table of abstention F1 by rule; verdict}
+
+\subsection{Probability of abstaining and disagreement (\hyp{2})}
+\pending{group means and differences for both primary systems; Spearman correlation within contested Natural Questions items; number of other systems
+with the same pattern; figure of mean $\pun$ by $u$; verdict, naming any part that failed}
+
+\subsection{Source of the gain from abstaining (\hyp{3})}
+\pending{gain and contested share on QASPER-951; verdict}
+
+\subsection{Dependence on cited paragraphs (\hyp{4})}
+\pending{change after deleting cited and control paragraphs, $D$ with interval, abstention after deletion; verdict}
+
+\subsection{Secondary analyses}
+\pending{matched controls; hand-sorted contested questions; PrivacyQA supplement}
+
+\section{Discussion}
+\pending{to be written from the confirmatory results}

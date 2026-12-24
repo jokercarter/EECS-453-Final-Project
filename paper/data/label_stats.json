@@ -1,0 +1,201 @@
+{
+ "train": {
+  "questions": 2593,
+  "papers": 888,
+  "annotators": {
+   "1": 2511,
+   "2": 82
+  },
+  "multi": 82,
+  "none": 72,
+  "contested": 7,
+  "all": 3,
+  "contested_3plus": 0,
+  "agreement": 0.9146,
+  "alpha": 0.4187,
+  "rules": {
+   "any": {
+    "kept": 2593,
+    "unanswerable": 278
+   },
+   "majority": {
+    "kept": 2593,
+    "unanswerable": 271
+   },
+   "lab": {
+    "kept": 2593,
+    "unanswerable": 271
+   },
+   "all": {
+    "kept": 2593,
+    "unanswerable": 271
+   },
+   "filter": {
+    "kept": 2586,
+    "unanswerable": 271
+   }
+  }
+ },
+ "dev": {
+  "questions": 1005,
+  "papers": 281,
+  "annotators": {
+   "1": 261,
+   "2": 729,
+   "3": 15
+  },
+  "multi": 744,
+  "none": 643,
+  "contested": 75,
+  "all": 26,
+  "contested_3plus": 5,
+  "agreement": 0.9002,
+  "alpha": 0.3644,
+  "rules": {
+   "any": {
+    "kept": 1005,
+    "unanswerable": 135
+   },
+   "majority": {
+    "kept": 1005,
+    "unanswerable": 62
+   },
+   "lab": {
+    "kept": 1005,
+    "unanswerable": 60
+   },
+   "all": {
+    "kept": 1005,
+    "unanswerable": 60
+   },
+   "filter": {
+    "kept": 930,
+    "unanswerable": 60
+   }
+  },
+  "truncated": 31
+ },
+ "test": {
+  "questions": 1451,
+  "papers": 416,
+  "annotators": {
+   "1": 24,
+   "2": 837,
+   "3": 516,
+   "4": 65,
+   "5": 6,
+   "6": 3
+  },
+  "multi": 1427,
+  "none": 1187,
+  "contested": 164,
+  "all": 76,
+  "contested_3plus": 76,
+  "agreement": 0.9066,
+  "alpha": 0.494,
+  "rules": {
+   "any": {
+    "kept": 1451,
+    "unanswerable": 243
+   },
+   "majority": {
+    "kept": 1451,
+    "unanswerable": 98
+   },
+   "lab": {
+    "kept": 1451,
+    "unanswerable": 81
+   },
+   "all": {
+    "kept": 1451,
+    "unanswerable": 79
+   },
+   "filter": {
+    "kept": 1287,
+    "unanswerable": 79
+   }
+  }
+ },
+ "test_used": {
+  "questions": 500,
+  "papers": 293,
+  "annotators": {
+   "1": 7,
+   "2": 282,
+   "3": 182,
+   "4": 27,
+   "5": 2
+  },
+  "multi": 493,
+  "none": 413,
+  "contested": 55,
+  "all": 25,
+  "contested_3plus": 26,
+  "agreement": 0.9104,
+  "alpha": 0.4808,
+  "rules": {
+   "any": {
+    "kept": 500,
+    "unanswerable": 80
+   },
+   "majority": {
+    "kept": 500,
+    "unanswerable": 31
+   },
+   "lab": {
+    "kept": 500,
+    "unanswerable": 25
+   },
+   "all": {
+    "kept": 500,
+    "unanswerable": 25
+   },
+   "filter": {
+    "kept": 445,
+    "unanswerable": 25
+   }
+  }
+ },
+ "test_new": {
+  "questions": 951,
+  "papers": 391,
+  "annotators": {
+   "1": 17,
+   "2": 555,
+   "3": 334,
+   "4": 38,
+   "5": 4,
+   "6": 3
+  },
+  "multi": 934,
+  "none": 774,
+  "contested": 109,
+  "all": 51,
+  "contested_3plus": 50,
+  "agreement": 0.9046,
+  "alpha": 0.5003,
+  "rules": {
+   "any": {
+    "kept": 951,
+    "unanswerable": 163
+   },
+   "majority": {
+    "kept": 951,
+    "unanswerable": 67
+   },
+   "lab": {
+    "kept": 951,
+    "unanswerable": 56
+   },
+   "all": {
+    "kept": 951,
+    "unanswerable": 54
+   },
+   "filter": {
+    "kept": 842,
+    "unanswerable": 54
+   }
+  },
+  "questions_in_used_papers": 624
+ }
+}
