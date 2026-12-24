@@ -1,6 +1,7 @@
 # When annotators disagree about answerability: what does abstention measure?
 
-Status: **frozen on 2026-12-24, before any run listed under "Runs" was started.** Later changes go in "Deviations"
+Status: **frozen on 2026-12-24, before any result of the runs listed under "Runs" was seen.** (Corrected: the first
+version said before any run was started; see Deviations, item 1.) Later changes go in "Deviations"
 at the end, with the date and what was already known. The commit that adds this file is the time stamp.
 
 ## Question
@@ -118,4 +119,21 @@ Disagreement mixes real ambiguity with annotation mistakes; the hand sorting onl
 
 ## Deviations
 
-None.
+Entered 2026-12-24, 23:56 UTC. No result of any run in this plan had been seen. H1-H4 and their pass marks are unchanged.
+
+1. **Training without citations and E3 were already running when this plan was committed** (23:43 UTC; the experiment log
+   shows both running at 23:41). They belong to the secondary "matched controls", which have no pass mark. No run for
+   H1-H4 had started.
+2. The readers trained without citations are also run on the 500 used test questions. Those numbers are exploratory: they
+   are reported as such, and are never pooled with the 951 questions or used to choose anything.
+3. E3 has two recipes, two seeds each: the original one, where half of the training questions come without passages, and
+   one where every question comes with passages. The comparison with whole-paper training uses the **second** as the main
+   one, because the whole-paper readers always see text in training. The original is reported beside it, whichever is better.
+4. Novelty search extended (231 titles, 32 abstracts, one local index that starts around December 2021, plus three
+   searches elsewhere). No paper that groups document-QA questions by answerability disagreement to analyse abstention.
+   Closest: 2010.11915 compares answerability prediction on NQ and TyDi QA with annotator agreement, using one aggregated
+   label per question; 2104.00640 models annotators' disagreement, including neutral votes, with soft labels in
+   fact-checking. So neither "models against annotator agreement on answerability" nor "keeping every annotator's
+   insufficient-evidence vote" is new. The claim is limited to how abstention behaves and is scored across disagreement levels.
+5. Limit added: NQ annotators could also mark a question unanswerable when its answer is spread over several paragraphs
+   (2010.11915, section 2), so an NQ "unanswerable" vote does not always mean that the document lacks the answer.
