@@ -23,6 +23,9 @@ RULES = {                               # share of annotators who said "unanswer
 MAIN_RULES = ("any", "majority", "all")
 
 
+SKIP_DOCS = set()                       # --exclude_docs: documents left out of every analysis
+
+
 def read(pattern):
     out = {}
     for f in sorted(glob.glob(pattern)):
@@ -33,7 +36,8 @@ def read(pattern):
                 if "annotations" not in r:                         # infer.py format
                     r["annotations"] = [{"unanswerable": is_unans(a), "answers": [a]} for a in r["answers"]]
                     r["doc_id"] = r["paper"]
-                out[(r["id"], r.get("cond", "base"))] = r
+                if r["doc_id"] not in SKIP_DOCS:
+                    out[(r["id"], r.get("cond", "base"))] = r
     if not out:
         raise SystemExit(f"no records match {pattern}")
     return out
@@ -155,8 +159,30 @@ def track(systems):
             n, sx, sy, sxx, syy, sxy = s.T.astype(float)
             rho = (n * sxy - sx * sy) / np.sqrt(np.maximum((n * sxx - sx**2) * (n * syy - sy**2), 1e-9))
             d["spearman_within_contested"] = [float(spearmanr(u[k], p[k])[0]), *map(float, ci(rho)), int(k.sum())]
+        d["two_state"] = two_state(p, groups, b)
         out[name] = d
     return out
+
+
+def two_state(p, groups, boot, lo=0.2, hi=0.8):
+    """Secondary, no pass mark (PLAN.md, deviation 6). If every question were simply answerable or not and annotators
+    only erred at random, contested questions would be a mix of the two unanimous groups. The mix with the same mean
+    P(un) predicts how many contested questions have P(un) in [lo, hi]; "excess" = observed - predicted."""
+    mid = (p >= lo) & (p <= hi)
+    cols = np.c_[[x * groups[g] for g in ("none", "contested", "all") for x in (np.ones_like(p), p, mid)]].T
+
+    def stat(t):
+        n, m, q = (np.stack([t[..., 3 * k + j] for k in range(3)], -1) for j in range(3))
+        n = np.maximum(n, 1e-9)
+        m, q = m / n, q / n
+        gap = m[..., 2] - m[..., 0]
+        w = np.clip((m[..., 1] - m[..., 0]) / np.where(gap == 0, 1e-9, gap), 0, 1)
+        return q, (1 - w) * q[..., 0] + w * q[..., 2], w
+
+    q, exp, w = stat(cols.sum(0))
+    qb, eb, _ = stat(boot.total(cols).astype(float))
+    return {"middle_share": dict(zip(("none", "contested", "all"), map(float, q))), "weight_all": float(w),
+            "predicted_contested": float(exp), "excess": [float(q[1] - exp), *map(float, ci(qb[:, 1] - eb))]}
 
 
 # ---------------------------------------------------------------- H3
@@ -222,7 +248,9 @@ def main():
     ap.add_argument("--base", nargs="+", default=[])
     ap.add_argument("--del", nargs="+", default=[], dest="dels")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--exclude_docs", nargs="+", default=[], help="predictions whose documents are left out")
     a = ap.parse_args()
+    SKIP_DOCS.update({r["doc_id"] for g in a.exclude_docs for r in read(g).values()})
     s = dict(x.split("=", 1) for x in a.sys)
     res = delete(a.base, a.dels) if a.what == "delete" else {"rules": rules, "track": track, "credit": credit}[a.what](s)
     txt = json.dumps(res, indent=1, ensure_ascii=False)

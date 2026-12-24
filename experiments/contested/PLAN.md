@@ -27,8 +27,8 @@ H2 is the main hypothesis.
 ## Why this, and what was dropped
 
 - Closest work, read for this plan: 2611.01967 (Qwen3-4B on QASPER, evidence deletion and abstention), 2407.07799
-  (attribute-or-abstain on long documents; merges annotators), 2506.09038 (AbstentionBench; one binary label per
-  question), 2610.40966 (sufficiency labels derived from retrieval judgments distort abstention scores), 1911.00841
+  (attribute-or-abstain on long documents; merges annotators), 2506.09038 (AbstentionBench; keeps only QASPER questions
+  whose annotators agree), 2610.40966 (sufficiency labels derived from retrieval judgments distort abstention scores), 1911.00841
   (PrivacyQA). In our limited search none analyses abstention by annotator disagreement; that is not proof that none does.
 - Dropped as a headline: whether citations are causally used. 2611.17161, 2611.21940, 2610.12361 and 2610.35295 already
   test this in other settings, so it stays as H4.
@@ -47,7 +47,7 @@ H2 is the main hypothesis.
   sample has at least 3 annotators per question and at least 100 contested questions. If NQ fails, TyDi QA (English)
   replaces it under the same rule. QASPER is kept whatever its count (about 105 contested expected, often only 2 annotators).
 - **PrivacyQA test** (400 questions, 8 policies, 65 contested) is a supplement without confirmatory status: its authors
-  removed minority "unanswerable" votes (section 3.2 of the paper), so only one side of the disagreement is visible, and
+  removed questions' minority abstentions (section 3.3 of the paper), so only one side of the disagreement is visible, and
   8 documents are too few for document-level resampling.
 
 ## Systems
@@ -137,3 +137,22 @@ Entered 2026-12-24, 23:56 UTC. No result of any run in this plan had been seen. 
    insufficient-evidence vote" is new. The claim is limited to how abstention behaves and is scored across disagreement levels.
 5. Limit added: NQ annotators could also mark a question unanswerable when its answer is spread over several paragraphs
    (2010.11915, section 2), so an NQ "unanswerable" vote does not always mean that the document lacks the answer.
+
+Entered 2026-12-24, 23:59 UTC, from points raised while the draft was being written. Still no result of these runs seen.
+
+6. **H2 alone cannot show that a model represents ambiguity.** If every question were simply answerable or not, and
+   annotators erred at random, a model that only tracks the true state would also give ordered group means and a positive
+   correlation inside the contested group. A supported H2 therefore means "P(un) carries information about the votes".
+   Added, secondary, no pass mark: `two_state` in `track`. It asks whether more contested questions have P(un) between .2
+   and .8 than a mix of the two unanimous groups with the same mean predicts. An excess speaks against the two-state
+   account but does not rule it out (contested questions may also just be harder). The test says little when unanimous
+   questions are themselves mostly in that range. On the 500 used questions, B2: 51% observed, 39% predicted, excess 12
+   points [1, 24]; but 80% of the 25 unanimously unanswerable questions are in the range too, so this is weak evidence.
+   The range was fixed before this was computed, and the frozen outputs of `track` and `credit` were checked to be unchanged.
+7. The 951 questions are new, but 624 of them belong to papers that also occur among the 500 used ones (count by the
+   writing thread). H2 and H3 are therefore also reported without those papers (`--exclude_docs`), as a secondary check.
+8. Of the 951, 109 are contested, and 50 of these have at least 3 annotators (same source). The correlation inside the
+   contested group stays a test on NQ only; on QASPER it is descriptive.
+9. Two source details corrected in the text above: where PrivacyQA describes its filtering, and that AbstentionBench drops
+   QASPER questions with disagreement (checked in its code) instead of merging labels. Dropping them is one more way in
+   which benchmarks settle the question silently.
