@@ -35,6 +35,10 @@ for sysname, n in (("B2", "Cite"), ("B4", "Hint")):
     M[f"pil{n}DiffA"] = p3(t["mean"]["contested"] - t["mean"]["none"])
     M[f"pil{n}DiffB"] = p3(t["mean"]["all"] - t["mean"]["contested"])
     M[f"pil{n}CIA"], M[f"pil{n}CIB"] = rng(*t["contested_minus_none"], p3), rng(*t["all_minus_contested"], p3)
+    w, whole = t["two_state"], lambda x: pct(x, 0)
+    M[f"pil{n}MidObs"], M[f"pil{n}MidExp"] = whole(w["middle_share"]["contested"]), whole(w["predicted_contested"])
+    M[f"pil{n}MidAll"], M[f"pil{n}MidNone"] = whole(w["middle_share"]["all"]), whole(w["middle_share"]["none"])
+    M[f"pil{n}MidEx"], M[f"pil{n}MidExCI"] = whole(w["excess"][0]), rng(*w["excess"][1:], whole)
 
 C = load("pilot_credit")
 one = lambda x: f"{x:.1f}"

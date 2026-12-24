@@ -36,8 +36,12 @@ If annotators are better than chance, $\pi_g$ increases with $u$, so the three g
 $\pun$ would correlate with $u$ within the contested group. Support for \hyp{2} therefore means that $\pun$ carries
 information about how people vote, including on questions where they split. It does not tell apart a model that is uncertain about
 the same questions as people from one that detects a hidden binary fact that annotators sometimes miss. In either case the
-three-way split contains information that a single label removes. We return to this distinction with the hand-sorted
-questions described below.
+three-way split contains information that a single label removes.
+
+A secondary check, added after the plan was fixed but before any confirmatory result was seen, looks for evidence against the binary account. If contested questions
+were a mixture of the two unanimous groups, the share of them with $\pun$ between .2 and .8 would follow from the mixture that matches their mean $\pun$. We report the observed share
+minus this prediction. An excess speaks against the binary account but does not rule it out, since contested questions may simply be harder. The check says little when unanimous questions themselves
+often fall in that range. It has no pass mark.
 
 \paragraph{\hyp{3}: contested questions supply much of the gain from abstaining.}
 The gain is the answer F1 of the citing reader with its fixed threshold minus the F1 of the same reader when it always answers, on
@@ -58,4 +62,5 @@ Two controls are trained on the same 1{,}200 questions with the same recipe: one
 paper but does not cite. They show whether training to cite changes answer F1 or $\pun$. The retrieval control exists in two versions, one in which every training question comes with passages, which is the
 main comparison, and one in which half of them come without; both are reported. We also sort up to 100
 contested questions by the apparent reason for disagreement: evidence that an annotator missed, a partial answer, an unclear question, or other.
+Finally, we repeat the analyses of \hyp{2} and \hyp{3} on QASPER without questions whose paper also occurs among the \nUsedQ{} used questions.
 \pending{who or what sorted them; if a language model, say so here}

@@ -13,5 +13,5 @@ Draft, not ready for submission. Red `[PENDING: ...]` marks in the PDF stand for
 | `data/pilot_credit.json` | `analyze.py credit`, B2 seeds 0 and 1 with thresholds .30 and .38, same questions |
 | `data/pilot_rules.json` | `analyze.py rules` on dev: zero-shot W/EA and WH/TEA, B2 and B4 with seeds 0 and 1 |
 
-`analyze.py` is `experiments/contested/analyze.py` at commit `0cfe026` (pull request 2). All `pilot_*` files are exploratory.
+`analyze.py` is `experiments/contested/analyze.py` at commit `d583b52` (pull request 2); its H1 to H3 outputs are unchanged from the frozen `0cfe026`, and `track` also reports `two_state`. All `pilot_*` files are exploratory.
 In the paper, "citing reader" is B2 and "hinted reader" is B4.

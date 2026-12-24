@@ -36,7 +36,7 @@ Seeds 0 and 1 change both the sample of training questions and their order. Trai
 
 \section{Deviations from the plan}
 \label{app:deviations}
-The first four entries were recorded on 24 December 2026 (commit \texttt{fcef7a5}), before any result of the planned runs had been seen. The hypotheses and their criteria are unchanged.
+All entries were recorded on 24 December 2026 (commits \texttt{fcef7a5} and \texttt{d583b52}), before any result of the planned runs had been seen. The hypotheses and their criteria are unchanged.
 \begin{enumerate}
 \item The first version of the plan said that no listed run had started. Training of the readers for the secondary controls was in fact already running when the plan was committed. No run
 for \hyp{1} to \hyp{4} had started.
@@ -44,5 +44,9 @@ for \hyp{1} to \hyp{4} had started.
 \item The retrieval control was extended from one training recipe to two. The recipe in which every training question comes with passages is the main comparison, because the whole-paper readers
 always see text in training.
 \item The literature search was extended after the plan was fixed, and the novelty claim was narrowed accordingly. The limitation about Natural Questions votes was added.
+\item A secondary check of the binary account of \hyp{2} was added (Section~\ref{sec:hypotheses}).
+\item A secondary repetition of \hyp{2} and \hyp{3} without papers that occur among the used questions was added.
+\item On QASPER the correlation within contested questions is descriptive only, because \nNewConThree{} contested questions there have at least three annotators.
+\item Two descriptions of prior work in the plan were corrected: where PrivacyQA reports its filtering, and that AbstentionBench drops QASPER questions with conflicting votes.
 \end{enumerate}
 \pending{any later deviations}
