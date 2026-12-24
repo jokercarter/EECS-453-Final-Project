@@ -1,0 +1,38 @@
+[
+ {
+  "name": "smoke_doc_0of1",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:dev",
+   "--shard",
+   "0/1",
+   "--out",
+   "/kaggle/working/out/smoke_doc",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea",
+   "--limit",
+   "5"
+  ]
+ },
+ {
+  "name": "smoke_del_0of1",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:dev",
+   "--shard",
+   "0/1",
+   "--out",
+   "/kaggle/working/out/smoke_del",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea",
+   "--limit",
+   "10",
+   "--base",
+   "/kaggle/working/out/ev_w_ea/preds_dev_*.jsonl"
+  ]
+ }
+]

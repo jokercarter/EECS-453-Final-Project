@@ -1,0 +1,178 @@
+[
+ {
+  "name": "hold_qwen3_1p7b_0of2",
+  "module": "infer_doc",
+  "mem": 4.0,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/hold_qwen3_1p7b",
+   "--model",
+   "Qwen/Qwen3-1.7B"
+  ]
+ },
+ {
+  "name": "hold_qwen3_1p7b_1of2",
+  "module": "infer_doc",
+  "mem": 4.0,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/hold_qwen3_1p7b",
+   "--model",
+   "Qwen/Qwen3-1.7B"
+  ]
+ },
+ {
+  "name": "hold_qwen3_4b_0of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/hold_qwen3_4b"
+  ]
+ },
+ {
+  "name": "hold_qwen3_4b_1of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/hold_qwen3_4b"
+  ]
+ },
+ {
+  "name": "hold_qwen3_8b_0of2",
+  "module": "infer_doc",
+  "mem": 9.5,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/hold_qwen3_8b",
+   "--model",
+   "Qwen/Qwen3-8B"
+  ]
+ },
+ {
+  "name": "hold_qwen3_8b_1of2",
+  "module": "infer_doc",
+  "mem": 9.5,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/hold_qwen3_8b",
+   "--model",
+   "Qwen/Qwen3-8B"
+  ]
+ },
+ {
+  "name": "hold_phi4_mini_0of2",
+  "module": "infer_doc",
+  "mem": 6.5,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/hold_phi4_mini",
+   "--model",
+   "microsoft/Phi-4-mini-instruct"
+  ]
+ },
+ {
+  "name": "hold_phi4_mini_1of2",
+  "module": "infer_doc",
+  "mem": 6.5,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/hold_phi4_mini",
+   "--model",
+   "microsoft/Phi-4-mini-instruct"
+  ]
+ },
+ {
+  "name": "hold_smollm3_3b_0of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/hold_smollm3_3b",
+   "--model",
+   "HuggingFaceTB/SmolLM3-3B"
+  ]
+ },
+ {
+  "name": "hold_smollm3_3b_1of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/hold_smollm3_3b",
+   "--model",
+   "HuggingFaceTB/SmolLM3-3B"
+  ]
+ },
+ {
+  "name": "hold_granite33_8b_0of2",
+  "module": "infer_doc",
+  "mem": 9.5,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/hold_granite33_8b",
+   "--model",
+   "ibm-granite/granite-3.3-8b-instruct"
+  ]
+ },
+ {
+  "name": "hold_granite33_8b_1of2",
+  "module": "infer_doc",
+  "mem": 9.5,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/hold_granite33_8b",
+   "--model",
+   "ibm-granite/granite-3.3-8b-instruct"
+  ]
+ }
+]

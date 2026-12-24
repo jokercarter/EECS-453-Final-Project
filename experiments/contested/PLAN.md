@@ -1,0 +1,121 @@
+# When annotators disagree about answerability: what does abstention measure?
+
+Status: **frozen on 2026-12-24, before any run listed under "Runs" was started.** Later changes go in "Deviations"
+at the end, with the date and what was already known. The commit that adds this file is the time stamp.
+
+## Question
+
+Document-QA benchmarks give a system credit for replying "Unanswerable". Annotators often disagree about whether the
+document answers the question, and each benchmark settles this silently: QASPER takes the best match over annotators,
+Natural Questions (NQ) calls a question answerable when at least 2 of 5 annotators found an answer, others publish one
+merged label. We ask what abstention scores measure on these *contested* questions, for small open models that read
+the whole document (4-bit, one 16 GB GPU).
+
+Definitions. `u` = share of a question's annotators who said "unanswerable". *Contested*: 0 < u < 1.
+`P(un)` = the model's probability of the abstaining output given the prompt (`exp(lp_abstain)`).
+
+| | Hypothesis | Data |
+|---|---|---|
+| H1 | Label rules change which system looks better at abstaining, more than random label changes of the same size do. | NQ, QASPER |
+| H2 | P(un) follows disagreement: it rises from uncontested answerable to contested to unanimously unanswerable, and rises with `u` inside the contested group. | NQ, QASPER |
+| H3 | A large part of the QASPER gain from abstaining comes from contested questions. | QASPER |
+| H4 | Answers depend on the paragraphs the model cites. | QASPER dev; NQ secondary |
+
+H2 is the main hypothesis.
+
+## Why this, and what was dropped
+
+- Closest work, read for this plan: 2611.01967 (Qwen3-4B on QASPER, evidence deletion and abstention), 2407.07799
+  (attribute-or-abstain on long documents; merges annotators), 2506.09038 (AbstentionBench; one binary label per
+  question), 2610.40966 (sufficiency labels derived from retrieval judgments distort abstention scores), 1911.00841
+  (PrivacyQA). In our limited search none analyses abstention by annotator disagreement; that is not proof that none does.
+- Dropped as a headline: whether citations are causally used. 2611.17161, 2611.21940, 2610.12361 and 2610.35295 already
+  test this in other settings, so it stays as H4.
+- Dropped after pilots: using a retriever to verify citations (no AUROC gain), combining two readers (no better than two
+  seeds of one), whole paper against retrieval as the main question (the older study in `../whole_paper` covers it).
+
+## Data
+
+- **QASPER dev** (1,005 questions): H4, thresholds. **QASPER test, 951 questions never run before**: H1-H3, once.
+  The other 500 test questions shaped this plan and are not used for confirmation.
+- **NQ dev** (reported as 5 annotators per question; each file is checked before use): 1,000 questions, uniform sample
+  with seed 0 among questions whose whole document fits the prompt cap for every tokenizer in the panel. The share of
+  questions excluded is reported. 200 other questions are set aside for debugging. "Unanswerable" for one annotator =
+  no long answer, no short answer and no yes/no answer.
+- **Entry rule**, applied to labels only, before any model runs: a dataset takes part in H1 and H2 if its evaluation
+  sample has at least 3 annotators per question and at least 100 contested questions. If NQ fails, TyDi QA (English)
+  replaces it under the same rule. QASPER is kept whatever its count (about 105 contested expected, often only 2 annotators).
+- **PrivacyQA test** (400 questions, 8 policies, 65 contested) is a supplement without confirmatory status: its authors
+  removed minority "unanswerable" votes (section 3.2 of the paper), so only one side of the disagreement is visible, and
+  8 documents are too few for document-level resampling.
+
+## Systems
+
+- Zero-shot panel, same prompt and decoding: Qwen3-1.7B, Qwen3-4B, Qwen3-8B, Phi-4-mini-instruct, SmolLM3-3B,
+  Granite-3.3-8B-instruct. A model that cannot run on a T4 or follows the format on fewer than 90% of the 200 debugging
+  questions is replaced or removed before it sees evaluation data, and this is reported.
+- Tuned on 1,200 QASPER training questions (existing adapters, seeds 0 and 1): B2 (whole paper, cites, answers) and, on
+  QASPER only, B4 (retrieval hint, question type, cites, answers). On NQ the B2 readers are out of domain.
+- Greedy decoding, 12,000-token cap, `infer_doc.py` (B4: `infer.py`). Abstained = the greedy answer is "Unanswerable".
+- Frozen thresholds for H3, fitted on dev: B2 seed 0 .30, seed 1 .38; B4 seed 0 .40, seed 1 .34.
+
+## Analysis
+
+`analyze.py`, frozen with this file. 95% percentile intervals, 10,000 resamples of documents. Seeds of a tuned reader
+are averaged question by question. Questions with one annotator are left out of H1 and H2.
+
+**H1** (`rules`). Abstention F1 under three label rules: unanswerable if *any*, the *majority* (ties: answerable), or
+*all* annotators say so. A system pair counts as changed if the sign or the significance of its difference is not the
+same under all three. Reference: the same number of label changes, made to randomly chosen unanimous questions, 50 draws.
+Supported on a dataset if the changed share is above the 97.5th percentile of the reference. Falsified if it is not.
+Also reported: pairs whose significant sign reverses, scores without contested questions, and soft accuracy.
+
+**H2** (`track`). Primary system: B2 on QASPER, zero-shot Qwen3-4B on NQ. Supported if, on both datasets, the intervals of
+mean P(un) *contested - none* and *all - contested* are above 0, and on NQ the Spearman correlation of P(un) with `u`
+among contested questions has an interval above 0. Falsified if any of these intervals includes 0 or lies below it; we
+then say which part failed. The other systems are secondary, and the count that shows the same pattern is reported.
+
+**H3** (`credit`). B2, frozen thresholds, max-over-annotators answer F1. Gain = thresholded system - always answering.
+Supported if contested questions give at least 25% of the gain and the lower bound of that share is above their share of
+all questions. Falsified otherwise. Part of this is mechanical: with max scoring, abstaining on a contested question always
+earns full credit, while on an answerable one it earns none. The size of the share is the finding, not its sign.
+
+**H4** (`delete`). Delete the cited paragraphs, or matched uncited non-gold ones (same number, kind and closest length);
+paragraph numbers stay. Truncated documents and abstentions are left out. D = change after deleting cited - change after
+deleting controls, where change = 100 x (1 - token F1 between the answers before and after). Primary: B2 on QASPER dev.
+Supported if D is at least 10 points and its interval is above 0. Falsified otherwise. Gold-paragraph deletion, abstention
+after deletion, zero-shot Qwen3-4B (which cites more paragraphs, so its D is not directly comparable) and NQ are secondary.
+
+**Matched controls** (secondary, no pass mark): the same 1,200 questions, seeds and recipe with retrieved passages
+(E3, `../whole_paper` follow-up) and with the whole paper but no citations (`ctx W, fmt A`). They show whether training
+to cite changes answer F1 and P(un) on dev.
+
+**Contested questions by hand**: up to 100 contested questions are sorted by reason (evidence missed by an annotator,
+partial answer, unclear question, other). If a language model does the sorting, the paper says so and does not call it human.
+
+## Known before freezing (exploratory)
+
+From saved predictions on the 500 used test questions and on dev:
+- H2, test 500, B2: mean P(un) .135 / .242 / .449; both differences exclude 0.
+- H3, test 500, B2: contested share of the gain .40 [.20, .71], prevalence .11.
+- H1, dev, 6 readers (15 pairs): 47% of pairs change, but the random reference is 43% [27, 67], and no significant
+  sign reverses. **On this evidence H1 would fail.** It is kept because NQ has more annotators and more systems.
+- H4 has not been run. No model has been run on NQ, PrivacyQA or the 951 questions for this study.
+
+## Runs
+
+| Run | Script | Needs |
+|---|---|---|
+| Whole paper without citations, train + dev, seeds 0, 1 | `jobs/no_citation.json` | - |
+| Deletion on QASPER dev, B2 seeds 0, 1 and zero-shot | `jobs/deletion_dev.json` | earlier `gqa-s1`, `gqa-s2` outputs |
+| QASPER 951, tuned readers and panel | `jobs/holdout_*.json` | debugging of the panel on other data |
+| NQ and PrivacyQA, panel and B2 | `jobs/other_*.json` | unified files from the data thread |
+
+## Limits
+
+Two confirmatory datasets, small quantised models, English only. NQ and QASPER are old enough to be in pretraining data.
+Disagreement mixes real ambiguity with annotation mistakes; the hand sorting only partly separates them.
+
+## Deviations
+
+None.

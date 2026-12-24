@@ -1,0 +1,100 @@
+[
+ {
+  "name": "del_b2_s0_0of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:dev",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/del_b2_s0",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea",
+   "--base",
+   "/kaggle/working/out/ev_w_ea/preds_dev_*.jsonl"
+  ]
+ },
+ {
+  "name": "del_b2_s0_1of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:dev",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/del_b2_s0",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea",
+   "--base",
+   "/kaggle/working/out/ev_w_ea/preds_dev_*.jsonl"
+  ]
+ },
+ {
+  "name": "del_b2_s1_0of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:dev",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/del_b2_s1",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea_s1",
+   "--base",
+   "/kaggle/working/out/ev_w_ea_s1/preds_dev_*.jsonl"
+  ]
+ },
+ {
+  "name": "del_b2_s1_1of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:dev",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/del_b2_s1",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea_s1",
+   "--base",
+   "/kaggle/working/out/ev_w_ea_s1/preds_dev_*.jsonl"
+  ]
+ },
+ {
+  "name": "del_zs_0of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:dev",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/del_zs",
+   "--base",
+   "/kaggle/working/out/zs_w_ea/preds_dev_*.jsonl"
+  ]
+ },
+ {
+  "name": "del_zs_1of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:dev",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/del_zs",
+   "--base",
+   "/kaggle/working/out/zs_w_ea/preds_dev_*.jsonl"
+  ]
+ }
+]
