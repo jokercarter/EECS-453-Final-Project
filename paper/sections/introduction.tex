@@ -1,0 +1,46 @@
+\section{Introduction}
+
+A system that answers questions about a document should say so when the document does not contain the answer.
+Benchmarks reward this by including unanswerable questions and scoring whether the system abstains on them
+\citep{rajpurkar2018know,wen2025know}. The score presumes that each question either has an answer in the document or does
+not, and that the benchmark knows which.
+
+For questions that people ask out of real interest, annotators often do not agree on this. QASPER
+\citep{dasigi2021qasper} collects questions about research papers and lets several annotators judge each one. Its authors
+report 90\% agreement on answerability. We recompute agreement from the released labels and find the same raw
+figure, \agreeTest\% on the test split, but because most votes are ``answerable'' much of it is expected by chance:
+Krippendorff's $\alpha$ is only \alphaTest{} (Section~\ref{sec:labels}). Among test questions with at least two
+annotators, \nTestCon{} are \emph{contested}, meaning that some annotators found an answer and others found none. Only
+\nTestAll{} are unanimously unanswerable. In Natural Questions \citep{kwiatkowski2019natural}, with five annotators per question, \nNqDevConPct\% of development questions are contested.
+
+An evaluation has to do something with these questions, and published ones do different things. One long-document
+benchmark merges the votes with a rule that favours ``answerable'' \citep{buchmann2024attribute}. The released code of
+another keeps only questions on which the annotators agree \citep{kirichenko2025abstentionbench}. A study that trains
+readers on QASPER removes clearly conflicting questions from the training data \citep{hilgert2024evaluating}. QASPER's
+own answer score takes the best match over annotators, so on a contested question abstaining and answering
+correctly both earn full credit. None of these choices is wrong, but each changes what the resulting
+abstention score means. On the QASPER test split, the number of unanswerable questions is \rTestAny{} if one
+``unanswerable'' vote suffices and \rTestUnan{} if all votes are required.
+
+We ask what abstention scores measure when annotators disagree about answerability. We study small open models that read
+the whole document and either answer, citing paragraphs, or reply ``Unanswerable''. We compare each model's
+probability of abstaining with the individual votes. The paper addresses four questions:
+
+\begin{enumerate}
+\item Does the rule for merging votes change which system appears better at abstaining?
+\item Does a model's probability of abstaining rise with the share of annotators who found no answer?
+\item How much of the measured gain from abstaining comes from contested questions?
+\item Do answers depend on the paragraphs that the model cites for them?
+\end{enumerate}
+
+The second question is the main one. If the probability of abstaining follows the votes, a single label per question
+discards information that the models carry. If it does not, abstention scores on contested questions mostly reflect
+the label rule. Hypotheses, systems, analysis code and the results that would falsify each claim were written down
+before any run that tests them had started (Section~\ref{sec:hypotheses}). One hypothesis was expected to fail on the evidence we had
+at that point. We kept it and report it like the others.
+
+\paragraph{Contributions.}
+(i)~A label-only analysis of answerability disagreement in QASPER and Natural Questions, and of how much the choice of label rule matters.
+(ii)~An evaluation, with a plan fixed in advance, of how abstention relates to individual annotator votes on
+QASPER and Natural Questions. \pending{state the confirmatory findings in one or two sentences}
+(iii)~Code, per-question predictions and the plan with its dated deviations.

@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage[skip=6pt]{caption}
+\usepackage{xcolor}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\input{numbers}
+
+% Visible marker for text or numbers that do not exist yet. scripts/check.py lists every use; none may remain in a
+% submitted version.
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+\newcommand{\pun}{P_{\mathrm{un}}}
+\newcommand{\hyp}[1]{\textbf{H#1}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{What Does an Abstention Score Measure\\When Annotators Disagree About Answerability?}
+\author{\pending{author names, affiliations, contact; to be confirmed by the author}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Document question answering benchmarks give credit for replying ``unanswerable'' when the document holds no answer.
+This presumes that each question has one correct label. In QASPER, questions on which annotators split over
+answerability outnumber those that they unanimously call unanswerable by about two to one, and the share of test
+questions labelled unanswerable runs from \rTestUnanPct\% to \rTestAnyPct\% depending on how votes are merged.
+In Natural Questions, annotators split on \nNqDevConPct\% of development questions.
+Published evaluations merge, filter or keep these votes in different ways. We study what abstention scores measure on such
+contested questions, for small open models that read the whole document in 4-bit precision. In a plan fixed before the
+runs that test it, we ask whether the probability of abstaining rises with the share of annotators who found no answer,
+whether the label rule changes which system looks better, how much of the gain from abstaining comes from contested
+questions, and whether answers depend on the paragraphs a model cites.
+\pending{two to four sentences of confirmatory results on QASPER and Natural Questions, whatever their direction}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/labels}
+\input{sections/setup}
+\input{sections/hypotheses}
+\input{sections/results}
+\input{sections/limitations}
+\input{sections/statements}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+\end{document}
