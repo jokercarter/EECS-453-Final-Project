@@ -1,0 +1,194 @@
+[
+ {
+  "name": "tr_r_a",
+  "module": "train",
+  "mem": 6.0,
+  "args": [
+   "--ctx",
+   "R",
+   "--fmt",
+   "A",
+   "--n",
+   "1200",
+   "--seed",
+   "0",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/tr_r_a"
+  ],
+  "gpu": 0
+ },
+ {
+  "name": "tr_r_a_s1",
+  "module": "train",
+  "mem": 6.0,
+  "args": [
+   "--ctx",
+   "R",
+   "--fmt",
+   "A",
+   "--n",
+   "1200",
+   "--seed",
+   "1",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/tr_r_a_s1"
+  ],
+  "gpu": 1
+ },
+ {
+  "name": "ev_r_a_s0_0of2",
+  "module": "infer",
+  "mem": 4.0,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "R",
+   "--fmt",
+   "A",
+   "--ret",
+   "w3-llm+ce2",
+   "--adapter",
+   "/kaggle/working/out/tr_r_a",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/ev_r_a_s0",
+   "--n",
+   "1005"
+  ],
+  "after": [
+   "tr_r_a"
+  ]
+ },
+ {
+  "name": "ev_r_a_s0_1of2",
+  "module": "infer",
+  "mem": 4.0,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "R",
+   "--fmt",
+   "A",
+   "--ret",
+   "w3-llm+ce2",
+   "--adapter",
+   "/kaggle/working/out/tr_r_a",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/ev_r_a_s0",
+   "--n",
+   "1005"
+  ],
+  "after": [
+   "tr_r_a"
+  ]
+ },
+ {
+  "name": "te_r_a_s0_0of1",
+  "module": "infer",
+  "mem": 4.0,
+  "args": [
+   "--split",
+   "test",
+   "--ctx",
+   "R",
+   "--fmt",
+   "A",
+   "--ret",
+   "w3-llm+ce2",
+   "--adapter",
+   "/kaggle/working/out/tr_r_a",
+   "--shard",
+   "0/1",
+   "--out",
+   "/kaggle/working/out/te_r_a_s0"
+  ],
+  "after": [
+   "tr_r_a"
+  ]
+ },
+ {
+  "name": "ev_r_a_s1_0of2",
+  "module": "infer",
+  "mem": 4.0,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "R",
+   "--fmt",
+   "A",
+   "--ret",
+   "w3-llm+ce2",
+   "--adapter",
+   "/kaggle/working/out/tr_r_a_s1",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/ev_r_a_s1",
+   "--n",
+   "1005"
+  ],
+  "after": [
+   "tr_r_a_s1"
+  ]
+ },
+ {
+  "name": "ev_r_a_s1_1of2",
+  "module": "infer",
+  "mem": 4.0,
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "R",
+   "--fmt",
+   "A",
+   "--ret",
+   "w3-llm+ce2",
+   "--adapter",
+   "/kaggle/working/out/tr_r_a_s1",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/ev_r_a_s1",
+   "--n",
+   "1005"
+  ],
+  "after": [
+   "tr_r_a_s1"
+  ]
+ },
+ {
+  "name": "te_r_a_s1_0of1",
+  "module": "infer",
+  "mem": 4.0,
+  "args": [
+   "--split",
+   "test",
+   "--ctx",
+   "R",
+   "--fmt",
+   "A",
+   "--ret",
+   "w3-llm+ce2",
+   "--adapter",
+   "/kaggle/working/out/tr_r_a_s1",
+   "--shard",
+   "0/1",
+   "--out",
+   "/kaggle/working/out/te_r_a_s1"
+  ],
+  "after": [
+   "tr_r_a_s1"
+  ]
+ }
+]
