@@ -1,7 +1,7 @@
-\section{Disagreement about answerability in QASPER}
+\section{Disagreement about answerability in the labels}
 \label{sec:labels}
 
-This section uses labels only and no model output. Every count is computed from the official v0.3 release.
+This section uses labels only and no model output. Counts come from the official v0.3 release of QASPER and from the development split of Natural Questions.
 
 \paragraph{Definitions.}
 Let a question have $m$ annotators, $k$ of whom said that the document does not answer it, and let $u=k/m$. The question is
@@ -9,8 +9,8 @@ Let a question have $m$ annotators, $k$ of whom said that the document does not 
 terms apply only to questions with $m\ge 2$. A single annotator cannot disagree, so questions with $m=1$ are left out of all analyses
 of disagreement.
 
-\paragraph{Amount of disagreement.}
-Table~\ref{tab:labels} shows both splits. The test split has more annotators per question than the development split, but
+\paragraph{QASPER.}
+Table~\ref{tab:labels} shows the development and test splits. The test split has more annotators per question than the development split, but
 in both, contested questions outnumber unanimously unanswerable ones by more than two to one. Raw agreement between
 two annotators of the same question is about 90\%, the figure that \citet{dasigi2021qasper} report. Since roughly nine votes in ten
 are ``answerable'', two annotators who voted independently at that rate would already agree most of the time.
@@ -39,12 +39,38 @@ Krippendorff's $\alpha$ & \alphaDev & \alphaTest & \alphaUsed & \alphaNew \\
 \end{tabular}
 \end{table}
 
+\paragraph{Natural Questions.}
+Each of the \nNqDevQ{} development questions has five annotators, and we count a vote as ``unanswerable'' if the annotator marked no answer of any kind
+(Section~\ref{sec:setup}). Table~\ref{tab:nq} shows that \nNqDevCon{} questions (\nNqDevConPct\%) are contested, more than are unanimous in either direction.
+Pairwise agreement is \agreeNqDev\% and $\alpha$ is \alphaNqDev. The chance-corrected value is somewhat higher than on QASPER although raw agreement is much lower, because votes here are
+split almost evenly between the two answers.
+
+\begin{table}[t]
+\centering
+\caption{Natural Questions, development split: share of questions (\%) by the number of the five annotators who found no answer. ``Fits'' and ``too long'' refer to the
+12{,}000-token prompt limit. The evaluation sample is drawn from the questions that fit.}
+\label{tab:nq}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & & \multicolumn{6}{c}{Annotators who found no answer} & \\
+\cmidrule(lr){3-8}
+ & Questions & 0 & 1 & 2 & 3 & 4 & 5 & Contested \\
+\midrule
+All & \nNqDevQ & \nNqDevKZero & \nNqDevKOne & \nNqDevKTwo & \nNqDevKThree & \nNqDevKFour & \nNqDevKFive & \nNqDevCon \\
+\quad Fits & \nNqFitsQ & \nNqFitsKZero & \nNqFitsKOne & \nNqFitsKTwo & \nNqFitsKThree & \nNqFitsKFour & \nNqFitsKFive & \nNqFitsCon \\
+\quad Too long & \nNqExclQ & \nNqExclKZero & \nNqExclKOne & \nNqExclKTwo & \nNqExclKThree & \nNqExclKFour & \nNqExclKFive & \nNqExclCon \\
+Evaluation sample & \nNqEvalQ & \nNqEvalKZero & \nNqEvalKOne & \nNqEvalKTwo & \nNqEvalKThree & \nNqEvalKFour & \nNqEvalKFive & \nNqEvalCon \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{Effect of the label rule.}
 Table~\ref{tab:rules} applies five rules to the same votes. The number of test questions labelled unanswerable differs by a factor of
 \ruleRatioTest{} between the most and the least inclusive rule. Majority voting is not a neutral midpoint here. Most
 questions have two annotators, so most contested questions are ties, and the outcome depends on how ties are broken.
 A rule that drops contested questions avoids the choice, but it also removes the questions on which the correct
-behaviour is least clear.
+behaviour is least clear. On Natural Questions the choice matters more in absolute terms: \rNqDevAnyPct\% of development questions are unanswerable if one such vote
+suffices, \rNqDevMajPct\% under a majority, \rNqDevTwoPct\% if an answer needs two annotators, and \rNqDevUnanPct\% if all five must agree that there is none.
 
 \begin{table}[t]
 \centering

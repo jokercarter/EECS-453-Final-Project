@@ -27,6 +27,37 @@ M["ruleRatioTest"] = f"{L['test']['rules']['any']['unanswerable'] / L['test']['r
 M["nNewInUsedPapers"] = str(L["test_new"]["questions_in_used_papers"])
 M["nDevTrunc"], M["pctDevTrunc"] = str(L["dev"]["truncated"]), pct(L["dev"]["truncated"] / L["dev"]["questions"])
 
+S, num = load("nq_stats"), lambda x: f"{x:,}".replace(",", "{,}")
+
+
+def agreement(counts):
+    """{"m/k": questions} -> pairwise agreement and Krippendorff's alpha (formulas in the appendix)."""
+    v = [(*map(int, key.split("/")), c) for key, c in counts.items()]
+    n, un = sum(m * c for m, _, c in v), sum(k * c for _, k, c in v)
+    dis = sum(2 * k * (m - k) / (m - 1) * c for m, k, c in v) / n
+    return 1 - dis, 1 - dis / (2 * un * (n - un) / (n * (n - 1)))
+
+
+for key, name in (("dev", "NqDev"), ("fits", "NqFits"), ("excluded", "NqExcl"), ("eval", "NqEval"), ("debug", "NqDebug")):
+    s, c = S[key], S[key]["annotators_unanswerable_count"]
+    assert s["questions"] == sum(c.values()) and s["min_annotators"] == 5
+    assert s["contested"] == sum(c[f"5/{k}"] for k in range(1, 5))
+    for f, n in (("questions", "Q"), ("documents", "Docs"), ("contested", "Con"), ("all_answerable", "None"), ("all_unanswerable", "All")):
+        M[f"n{name}{n}"] = num(s[f])
+    M[f"n{name}ConPct"] = pct(s["contested"] / s["questions"], 0)
+    for k, word in enumerate(("Zero", "One", "Two", "Three", "Four", "Five")):
+        M[f"n{name}K{word}"] = pct(c[f"5/{k}"] / s["questions"])
+    a, al = agreement(c)
+    M[f"agree{name}"], M[f"alpha{name}"] = pct(a), f"{al:.2f}".lstrip("0")
+c = S["dev"]["annotators_unanswerable_count"]
+for n, lo in (("Any", 1), ("Maj", 3), ("Two", 4), ("Unan", 5)):          # unanswerable if at least lo of 5 votes say so
+    M[f"rNqDev{n}Pct"] = pct(sum(c[f"5/{k}"] for k in range(lo, 6)) / S["dev"]["questions"], 0)
+M["nqExclShare"] = pct(S["excluded_share"], 0)
+P = load("privacyqa_stats")
+M["nPrivCon"], M["nPrivNone"], M["nPrivAll"] = (str(P[k]) for k in ("contested", "all_answerable", "all_unanswerable"))
+assert all(2 * int(x.split("/")[1]) > int(x.split("/")[0]) for x in P["annotators_unanswerable_count"]
+           if 0 < int(x.split("/")[1]) < int(x.split("/")[0]))            # text: every contested question has a majority of abstentions
+
 T = load("pilot_track")
 for sysname, n in (("B2", "Cite"), ("B4", "Hint")):
     t = T[sysname]

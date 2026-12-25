@@ -11,7 +11,7 @@ report 90\% agreement on answerability. We recompute agreement from the released
 figure, \agreeTest\% on the test split, but because most votes are ``answerable'' much of it is expected by chance:
 Krippendorff's $\alpha$ is only \alphaTest{} (Section~\ref{sec:labels}). Among test questions with at least two
 annotators, \nTestCon{} are \emph{contested}, meaning that some annotators found an answer and others found none. Only
-\nTestAll{} are unanimously unanswerable.
+\nTestAll{} are unanimously unanswerable. In Natural Questions \citep{kwiatkowski2019natural}, with five annotators per question, \nNqDevConPct\% of development questions are contested.
 
 An evaluation has to do something with these questions, and published ones do different things. One long-document
 benchmark merges the votes with a rule that favours ``answerable'' \citep{buchmann2024attribute}. The released code of
@@ -40,7 +40,7 @@ before any run that tests them had started (Section~\ref{sec:hypotheses}). One h
 at that point. We kept it and report it like the others.
 
 \paragraph{Contributions.}
-(i)~A label-only analysis of answerability disagreement in QASPER, and of how much published label rules differ on it.
+(i)~A label-only analysis of answerability disagreement in QASPER and Natural Questions, and of how much the choice of label rule matters.
 (ii)~An evaluation, with a plan fixed in advance, of how abstention relates to individual annotator votes on
 QASPER and Natural Questions. \pending{state the confirmatory findings in one or two sentences}
 (iii)~Code, per-question predictions and the plan with its dated deviations.

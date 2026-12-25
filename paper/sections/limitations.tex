@@ -13,7 +13,8 @@ paragraph \citep{asai2021challenges}, so such a vote does not always mean that t
 \item \textbf{Reuse of papers.} Most of the reserved QASPER questions concern papers that also appear among the used test questions. The reserved questions
 themselves had not been run, but they are not from unseen documents.
 \item \textbf{Pretraining data.} QASPER and Natural Questions predate the models and may be in their training data.
-\item \textbf{Document length.} Natural Questions items are restricted to documents that fit the prompt limit, so results apply to shorter pages.
+\item \textbf{Document length.} The prompt limit excludes \nqExclShare\% of Natural Questions development questions, so results there apply to shorter pages only. Disagreement is slightly more common among the excluded
+questions (\nNqExclConPct\% against \nNqFitsConPct\%).
 \item \textbf{Deletion.} Removing a paragraph can also break the flow of a document. The matched control accounts for this only as far as length and kind of paragraph
 capture it. A change in the answer shows dependence on the input and says nothing about the reasoning inside the model.
 \end{itemize}

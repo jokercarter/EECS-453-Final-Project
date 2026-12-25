@@ -31,6 +31,7 @@ Document question answering benchmarks give credit for replying ``unanswerable''
 This presumes that each question has one correct label. In QASPER, questions on which annotators split over
 answerability outnumber those that they unanimously call unanswerable by about two to one, and the share of test
 questions labelled unanswerable runs from \rTestUnanPct\% to \rTestAnyPct\% depending on how votes are merged.
+In Natural Questions, annotators split on \nNqDevConPct\% of development questions.
 Published evaluations merge, filter or keep these votes in different ways. We study what abstention scores measure on such
 contested questions, for small open models that read the whole document in 4-bit precision. In a plan fixed before the
 runs that test it, we ask whether the probability of abstaining rises with the share of annotators who found no answer,

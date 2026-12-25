@@ -1,0 +1,113 @@
+{
+ "source": "google-research-datasets/natural_questions",
+ "revision": "e8103d566bef4154c2c12b17c6095ec5275840cc",
+ "seed": 0,
+ "cap": 12000,
+ "reserve": 96,
+ "panel": [
+  "Qwen/Qwen3-1.7B",
+  "Qwen/Qwen3-4B",
+  "Qwen/Qwen3-8B",
+  "microsoft/Phi-4-mini-instruct",
+  "HuggingFaceTB/SmolLM3-3B",
+  "ibm-granite/granite-3.3-8b-instruct"
+ ],
+ "dev": {
+  "questions": 7830,
+  "documents": 7369,
+  "min_annotators": 5,
+  "contested": 3393,
+  "contested_share": 0.4333,
+  "all_answerable": 2106,
+  "all_unanswerable": 2331,
+  "annotators_unanswerable_count": {
+   "5/0": 2106,
+   "5/1": 1013,
+   "5/2": 742,
+   "5/3": 747,
+   "5/4": 891,
+   "5/5": 2331
+  }
+ },
+ "fits": {
+  "questions": 5051,
+  "documents": 4845,
+  "min_annotators": 5,
+  "contested": 2136,
+  "contested_share": 0.4229,
+  "all_answerable": 1358,
+  "all_unanswerable": 1557,
+  "annotators_unanswerable_count": {
+   "5/0": 1358,
+   "5/1": 609,
+   "5/2": 467,
+   "5/3": 472,
+   "5/4": 588,
+   "5/5": 1557
+  }
+ },
+ "excluded": {
+  "questions": 2779,
+  "documents": 2524,
+  "min_annotators": 5,
+  "contested": 1257,
+  "contested_share": 0.4523,
+  "all_answerable": 748,
+  "all_unanswerable": 774,
+  "annotators_unanswerable_count": {
+   "5/0": 748,
+   "5/1": 404,
+   "5/2": 275,
+   "5/3": 275,
+   "5/4": 303,
+   "5/5": 774
+  }
+ },
+ "eval": {
+  "questions": 1000,
+  "documents": 984,
+  "min_annotators": 5,
+  "contested": 424,
+  "contested_share": 0.424,
+  "all_answerable": 294,
+  "all_unanswerable": 282,
+  "annotators_unanswerable_count": {
+   "5/0": 294,
+   "5/1": 116,
+   "5/2": 90,
+   "5/3": 106,
+   "5/4": 112,
+   "5/5": 282
+  }
+ },
+ "debug": {
+  "questions": 200,
+  "documents": 200,
+  "min_annotators": 5,
+  "contested": 79,
+  "contested_share": 0.395,
+  "all_answerable": 52,
+  "all_unanswerable": 69,
+  "annotators_unanswerable_count": {
+   "5/0": 52,
+   "5/1": 26,
+   "5/2": 18,
+   "5/3": 17,
+   "5/4": 18,
+   "5/5": 69
+  }
+ },
+ "excluded_too_long": 2779,
+ "excluded_share": 0.3549,
+ "first_tokenizer_over_cap": {
+  "Qwen/Qwen3-1.7B": 2323,
+  "ibm-granite/granite-3.3-8b-instruct": 456
+ },
+ "answerable_annotations_without_text": 0,
+ "annotations_with_unmapped_evidence": 0,
+ "entry_rule_met": true,
+ "sha256": {
+  "nq_debug": "e11052ed921f030f75b21ad9c0a6f15981aeff16d6263801c7fc49dfa40598f4",
+  "nq_eval": "6b197a9bab2ceaf4e829f5cec25b39bdcfe504337dfd40ab41c77c2fe7618381"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "questions": 400,
+ "documents": 8,
+ "contested": 65,
+ "all_answerable": 301,
+ "all_unanswerable": 34,
+ "annotators_unanswerable_count": {
+  "2/0": 31,
+  "3/0": 74,
+  "3/2": 9,
+  "3/3": 11,
+  "4/0": 70,
+  "4/3": 11,
+  "4/4": 4,
+  "5/0": 79,
+  "5/3": 21,
+  "5/4": 20,
+  "5/5": 14,
+  "6/0": 47,
+  "6/4": 1,
+  "6/5": 3,
+  "6/6": 5
+ },
+ "words_per_document": {
+  "Fiverr _1": 4098,
+  "Keep _2": 1763,
+  "Groupon _3": 4052,
+  "Doodle Jump _4": 1414,
+  "Wordscapes _5": 4271,
+  "TickTick: To Do List with Reminder, Day Planner _6": 519,
+  "23andMe _7": 8100,
+  "Viber Messenger _8": 4548
+ },
+ "sha256": "1c188dae0eaac93beedfb73a734e7ccd7b82255d4b64a7de6048bd64c2ee6db4"
+}

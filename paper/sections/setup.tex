@@ -15,17 +15,18 @@ tuned on a test paper.
 evaluation expects an answer when at least two of the five annotators gave one. We keep the individual votes and count an
 annotator as saying ``unanswerable'' if they marked no long answer, no short answer and no yes/no answer. We sample
 1{,}000 questions uniformly with a fixed seed from those whose whole document fits the prompt limit for the tokenizer of
-every model in the panel. A further 200 questions are set aside for debugging. A dataset enters the analyses of
-\hyp{1} and \hyp{2} only if its sample has at least three annotators per question and at least 100 contested questions,
-judged from the labels before any model is run. If Natural Questions had failed this rule, the English part of TyDi~QA would have
-replaced it.
-\pending{outcome of the entry rule; annotators per question; counts by agreement; share of questions excluded for length;
-dataset licence}
+every model in the panel. A further \nNqDebugQ{} questions, from other documents, are set aside for debugging. The limit excludes \nNqExclQ{} questions
+(\nqExclShare\%), of which \nNqExclConPct\% are contested, compared with \nNqFitsConPct\% of those that fit. The evaluation sample covers \nNqEvalDocs{} documents and has
+\nNqEvalCon{} contested, \nNqEvalNone{} uncontested answerable and \nNqEvalAll{} unanimously unanswerable questions.
+
+A dataset enters the analyses of \hyp{1} and \hyp{2} only if its sample has at least three annotators per question and at least 100 contested questions,
+judged from the labels before any model is run. Natural Questions meets this rule. Had it failed, the English part of TyDi~QA would have
+replaced it. QASPER is kept whatever its count.
 
 \paragraph{PrivacyQA.} The PrivacyQA test set \citep{ravichander2019question} has 400 questions about eight privacy policies,
 answered by experts with legal training. We report it as a supplement without confirmatory status for two reasons. Its authors filtered out
 answers to questions on which a minority of experts abstained, so only one side of the disagreement is
-visible. Eight documents are also too few for resampling by document. \pending{counts by agreement, from the data files}
+visible: in each of the \nPrivCon{} contested questions, most experts abstained. Eight documents are also too few for resampling by document. A further \nPrivNone{} questions are uncontested answerable and \nPrivAll{} unanimously unanswerable.
 
 \subsection{Systems}
 
