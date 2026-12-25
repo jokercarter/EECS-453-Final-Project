@@ -1,0 +1,146 @@
+[
+ {
+  "name": "hold_b2_s0_0of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/hold_b2_s0",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea"
+  ]
+ },
+ {
+  "name": "hold_b2_s0_1of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/hold_b2_s0",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea"
+  ]
+ },
+ {
+  "name": "hold_b2_s1_0of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/hold_b2_s1",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea_s1"
+  ]
+ },
+ {
+  "name": "hold_b2_s1_1of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "qasper:test_holdout",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/hold_b2_s1",
+   "--adapter",
+   "/kaggle/working/out/tr_w_ea_s1"
+  ]
+ },
+ {
+  "name": "full_b4_s0_0of2",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "test",
+   "--n",
+   "1451",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/full_b4_s0"
+  ]
+ },
+ {
+  "name": "full_b4_s0_1of2",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "test",
+   "--n",
+   "1451",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/full_b4_s0"
+  ]
+ },
+ {
+  "name": "full_b4_s1_0of2",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "test",
+   "--n",
+   "1451",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea_s1",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/full_b4_s1"
+  ]
+ },
+ {
+  "name": "full_b4_s1_1of2",
+  "module": "infer",
+  "mem": 5.45,
+  "args": [
+   "--split",
+   "test",
+   "--n",
+   "1451",
+   "--ctx",
+   "WH",
+   "--fmt",
+   "TEA",
+   "--adapter",
+   "/kaggle/working/out/tr_wh_tea_s1",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/full_b4_s1"
+  ]
+ }
+]

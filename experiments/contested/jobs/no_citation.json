@@ -1,0 +1,84 @@
+[
+ {
+  "name": "tr_w_a_s0",
+  "module": "train",
+  "mem": 9.0,
+  "gpu": 0,
+  "args": [
+   "--ctx",
+   "W",
+   "--fmt",
+   "A",
+   "--n",
+   "1200",
+   "--seed",
+   "0",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/tr_w_a_s0"
+  ]
+ },
+ {
+  "name": "ev_w_a_s0",
+  "module": "infer",
+  "mem": 5.45,
+  "gpu": 0,
+  "after": [
+   "tr_w_a_s0"
+  ],
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "W",
+   "--fmt",
+   "A",
+   "--adapter",
+   "/kaggle/working/out/tr_w_a_s0",
+   "--out",
+   "/kaggle/working/out/ev_w_a_s0"
+  ]
+ },
+ {
+  "name": "tr_w_a_s1",
+  "module": "train",
+  "mem": 9.0,
+  "gpu": 1,
+  "args": [
+   "--ctx",
+   "W",
+   "--fmt",
+   "A",
+   "--n",
+   "1200",
+   "--seed",
+   "1",
+   "--cap",
+   "12000",
+   "--out",
+   "/kaggle/working/out/tr_w_a_s1"
+  ]
+ },
+ {
+  "name": "ev_w_a_s1",
+  "module": "infer",
+  "mem": 5.45,
+  "gpu": 1,
+  "after": [
+   "tr_w_a_s1"
+  ],
+  "args": [
+   "--split",
+   "dev",
+   "--ctx",
+   "W",
+   "--fmt",
+   "A",
+   "--adapter",
+   "/kaggle/working/out/tr_w_a_s1",
+   "--out",
+   "/kaggle/working/out/ev_w_a_s1"
+  ]
+ }
+]

@@ -1,0 +1,202 @@
+[
+ {
+  "name": "dbg_nq_qwen3_1p7b_0of2",
+  "module": "infer_doc",
+  "mem": 4.0,
+  "args": [
+   "--data",
+   "/kaggle/input/gqa-contested/nq_debug.jsonl",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/dbg_nq_qwen3_1p7b",
+   "--model",
+   "Qwen/Qwen3-1.7B",
+   "--noun",
+   "document"
+  ]
+ },
+ {
+  "name": "dbg_nq_qwen3_1p7b_1of2",
+  "module": "infer_doc",
+  "mem": 4.0,
+  "args": [
+   "--data",
+   "/kaggle/input/gqa-contested/nq_debug.jsonl",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/dbg_nq_qwen3_1p7b",
+   "--model",
+   "Qwen/Qwen3-1.7B",
+   "--noun",
+   "document"
+  ]
+ },
+ {
+  "name": "dbg_nq_qwen3_4b_0of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "/kaggle/input/gqa-contested/nq_debug.jsonl",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/dbg_nq_qwen3_4b",
+   "--noun",
+   "document"
+  ]
+ },
+ {
+  "name": "dbg_nq_qwen3_4b_1of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "/kaggle/input/gqa-contested/nq_debug.jsonl",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/dbg_nq_qwen3_4b",
+   "--noun",
+   "document"
+  ]
+ },
+ {
+  "name": "dbg_nq_qwen3_8b_0of2",
+  "module": "infer_doc",
+  "mem": 9.5,
+  "args": [
+   "--data",
+   "/kaggle/input/gqa-contested/nq_debug.jsonl",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/dbg_nq_qwen3_8b",
+   "--model",
+   "Qwen/Qwen3-8B",
+   "--noun",
+   "document"
+  ]
+ },
+ {
+  "name": "dbg_nq_qwen3_8b_1of2",
+  "module": "infer_doc",
+  "mem": 9.5,
+  "args": [
+   "--data",
+   "/kaggle/input/gqa-contested/nq_debug.jsonl",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/dbg_nq_qwen3_8b",
+   "--model",
+   "Qwen/Qwen3-8B",
+   "--noun",
+   "document"
+  ]
+ },
+ {
+  "name": "dbg_nq_phi4_mini_0of2",
+  "module": "infer_doc",
+  "mem": 6.5,
+  "args": [
+   "--data",
+   "/kaggle/input/gqa-contested/nq_debug.jsonl",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/dbg_nq_phi4_mini",
+   "--model",
+   "microsoft/Phi-4-mini-instruct",
+   "--noun",
+   "document"
+  ]
+ },
+ {
+  "name": "dbg_nq_phi4_mini_1of2",
+  "module": "infer_doc",
+  "mem": 6.5,
+  "args": [
+   "--data",
+   "/kaggle/input/gqa-contested/nq_debug.jsonl",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/dbg_nq_phi4_mini",
+   "--model",
+   "microsoft/Phi-4-mini-instruct",
+   "--noun",
+   "document"
+  ]
+ },
+ {
+  "name": "dbg_nq_smollm3_3b_0of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "/kaggle/input/gqa-contested/nq_debug.jsonl",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/dbg_nq_smollm3_3b",
+   "--model",
+   "HuggingFaceTB/SmolLM3-3B",
+   "--noun",
+   "document"
+  ]
+ },
+ {
+  "name": "dbg_nq_smollm3_3b_1of2",
+  "module": "infer_doc",
+  "mem": 5.45,
+  "args": [
+   "--data",
+   "/kaggle/input/gqa-contested/nq_debug.jsonl",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/dbg_nq_smollm3_3b",
+   "--model",
+   "HuggingFaceTB/SmolLM3-3B",
+   "--noun",
+   "document"
+  ]
+ },
+ {
+  "name": "dbg_nq_granite33_8b_0of2",
+  "module": "infer_doc",
+  "mem": 9.5,
+  "args": [
+   "--data",
+   "/kaggle/input/gqa-contested/nq_debug.jsonl",
+   "--shard",
+   "0/2",
+   "--out",
+   "/kaggle/working/out/dbg_nq_granite33_8b",
+   "--model",
+   "ibm-granite/granite-3.3-8b-instruct",
+   "--noun",
+   "document"
+  ]
+ },
+ {
+  "name": "dbg_nq_granite33_8b_1of2",
+  "module": "infer_doc",
+  "mem": 9.5,
+  "args": [
+   "--data",
+   "/kaggle/input/gqa-contested/nq_debug.jsonl",
+   "--shard",
+   "1/2",
+   "--out",
+   "/kaggle/working/out/dbg_nq_granite33_8b",
+   "--model",
+   "ibm-granite/granite-3.3-8b-instruct",
+   "--noun",
+   "document"
+  ]
+ }
+]
