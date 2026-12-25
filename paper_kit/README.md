@@ -14,6 +14,26 @@ Run everything from the repository root (Git Bash on Windows), with the same env
 | E3 | Matched control: RAG reader (3 passages -> answer) trained with the Kaggle code on the same 1,200 QASPER questions, 2 seeds | Kaggle 2xT4 (free) | ~4-6 h (estimate) |
 | E5 | Full test set (1,451 questions) | laptop + Kaggle | large; not started yet |
 
+## If the adapters are not on the laptop (status Dec 25)
+
+The December adapters are no longer under `D:\project`, but copies are on Kaggle:
+
+```bash
+# the two RAFT readers (E1) are inside the Kaggle dataset used by every session
+kaggle datasets download <user>/gqa-wholepaper -p kaggle_ds --unzip
+mkdir -p "${GQA_ROOT:-work}/adapters"
+cp -r kaggle_ds/adapters/qlora_raft_2ds kaggle_ds/adapters/qlora_raft_2ds_s1 "${GQA_ROOT:-work}/adapters/"
+# reader B2 (E2) is in the output of Kaggle session 1
+kaggle kernels output <user>/gqa-s1 -p K_OUT1
+mkdir -p experiments/whole_paper/results/s1/tr_w_ea && cp -r K_OUT1/out/tr_w_ea/. experiments/whole_paper/results/s1/tr_w_ea/
+```
+
+`qlora_ret_2ds` is not on Kaggle; `run_e1.sh` skips any reader whose adapter folder is missing, and the paper's
+main E1 comparison only needs `base` and the two RAFT readers.
+
+E3 already finished on Kaggle (notebook `gqa-e3`, Dec 25 01:47 UTC). Fetch it with
+`kaggle kernels output <user>/gqa-e3 -p experiments/whole_paper/K_OUT3`, then do steps 4 and 5 for E3 first.
+
 ## Steps for the automation session
 
 1. **E1** (laptop): `bash paper_kit/e1_goldall/run_e1.sh`
