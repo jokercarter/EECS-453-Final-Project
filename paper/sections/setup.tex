@@ -15,8 +15,8 @@ tuned on a test paper.
 evaluation expects an answer when at least two of the five annotators gave one. We keep the individual votes and count an
 annotator as saying ``unanswerable'' if they marked no long answer, no short answer and no yes/no answer. We sample
 1{,}000 questions uniformly with a fixed seed from those whose whole document fits the prompt limit for the tokenizer of
-every model in the panel. A further \nNqDebugQ{} questions, from other documents, are set aside for debugging. The limit excludes \nNqExclQ{} questions
-(\nqExclShare\%), of which \nNqExclConPct\% are contested, compared with \nNqFitsConPct\% of those that fit. The evaluation sample covers \nNqEvalDocs{} documents and has
+every model in the panel. A further \nNqDebugQ{} questions are set aside for debugging. No question or page version is shared between the two sets, but different versions of three Wikipedia articles occur in both. The limit excludes \nNqExclQ{} questions
+(\nqExclShare\%), of which \nNqExclConPct\% are contested, compared with \nNqFitsConPct\% of those that fit. The evaluation sample covers \nNqEvalDocs{} page versions of 979 articles and has
 \nNqEvalCon{} contested, \nNqEvalNone{} uncontested answerable and \nNqEvalAll{} unanimously unanswerable questions.
 
 A dataset enters the analyses of \hyp{1} and \hyp{2} only if its sample has at least three annotators per question and at least 100 contested questions,
@@ -63,4 +63,4 @@ other wordings, so we compare $\pun$ between groups of questions within a system
 between systems.
 
 Answer quality is token-level F1 with the maximum over annotators, as in QASPER, where an abstention matches a reference if
-that annotator said ``unanswerable''.
+that annotator said ``unanswerable''. We draw no conclusions from answer F1 on Natural Questions, where 26\% of the answerable annotations have a reference answer of more than 40 words.
