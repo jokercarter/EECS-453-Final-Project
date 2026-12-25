@@ -156,3 +156,15 @@ Entered 2026-12-24, 23:58 UTC, from points raised while the draft was being writ
 9. Two source details corrected in the text above: where PrivacyQA describes its filtering, and that AbstentionBench drops
    QASPER questions with disagreement (checked in its code) instead of merging labels. Dropping them is one more way in
    which benchmarks settle the question silently.
+
+Entered 2026-12-25, 00:23 UTC. No model has been run on NQ or on the 951 questions.
+
+10. **Entry rule applied: NQ takes part in H1 and H2**, so TyDi QA is not used. All 7,830 dev questions have 5 annotators and
+    3,393 (43%) are contested. The evaluation sample has 1,000 questions on 984 pages: 294 unanimously answerable, 424
+    contested (116 / 90 / 106 / 112 with 1 / 2 / 3 / 4 "unanswerable" votes) and 282 unanimously unanswerable. The 200
+    debugging questions (79 contested) share no page with it. Counts, evidence indices and overlap were rechecked on the files.
+    Source revision `e8103d566bef4154c2c12b17c6095ec5275840cc`; SHA-256 of `nq_eval.jsonl` starts `6b197a9bab2ceaf4`,
+    of `nq_debug.jsonl` `e11052ed921f030f`.
+11. Limit added: 2,779 dev questions (35%) are excluded because the page does not fit the 12,000-token cap for every tokenizer.
+    45% of them are contested, against 42% of those kept, so the exclusion hardly changes the mix of labels, but the NQ
+    results hold for shorter pages only.
